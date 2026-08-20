@@ -1,0 +1,2708 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<script>
+  /* Evita que el navegador te deje "a mitad de la página" al entrar o
+     al recargar: por defecto, algunos navegadores (sobre todo en
+     celular) restauran la posición de scroll de la visita anterior.
+     Esto debe ejecutarse lo antes posible, antes de que el navegador
+     tenga oportunidad de restaurar el scroll.
+
+     Excepción: si vienes de vuelta desde privacidad.html o terminos.html
+     (guardamos tu posición antes de salir, ver más abajo el listener de
+     esos links), no forzamos el scroll a 0 aquí — se restaura más abajo,
+     después del preloader, para que "regresar" no se sienta como si la
+     página se hubiera reiniciado. */
+  if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+  var luminaVieneDeVuelta = /\/(privacidad|terminos)\.html/.test(document.referrer) && sessionStorage.getItem('luminaScrollY') !== null;
+  if (!luminaVieneDeVuelta) { window.scrollTo(0, 0); }
+</script>
+<title>Lumina Salon Boutique | Experiencia Premium en Belleza</title>
+<meta name="description" content="Lumina Salon Boutique. Un espacio diseñado para la serenidad y el cuidado personal. Experimenta la hospitalidad boutique con resultados de alta precisión en Ciudad de México.">
+<meta name="keywords" content="salon de belleza, spa, manicura, corte de cabello, Polanco, Ciudad de México, faciales, balayage, lujo">
+<link rel="canonical" href="https://enestalologramos.vercel.app/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#6f5957">
+
+<!-- Open Graph / Twitter -->
+<meta property="og:title" content="Lumina Salon Boutique | Belleza y Bienestar">
+<meta property="og:description" content="Experimenta la hospitalidad boutique con resultados de alta precisión. Reserva tu cita en nuestro santuario de belleza.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://enestalologramos.vercel.app/">
+<meta property="og:image" content="https://lh3.googleusercontent.com/aida-public/AB6AXuBHDgY8YtUrJeO8FkvNZA2wk4xeaDbMLvygszSUo2A_wTsQrMrK7ix_bZTWyxCPw7i8mjfFg170iBht7t-z3GIl_ay9XBv1cqfEQPoRieQ243XBeQkf28imOSyTxnXyCI9-btGQNF-JC1cE2SoTqy_VhSYhT0HIFDOAYtOtyqS9j0of29kGzULlw09QpuXxKvg7EdOGJ5gZ8yQTzv5Ztl1fbzeFF4i7MzAS0w6yHoWMOCu1apOzbBO7nmRn0D4U35LAFy8_FhP_7_fb">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Datos estructurados para Google (LocalBusiness). Placeholders: sustituir con datos reales antes de publicar. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BeautySalon",
+  "name": "Lumina Salon Boutique",
+  "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuBHDgY8YtUrJeO8FkvNZA2wk4xeaDbMLvygszSUo2A_wTsQrMrK7ix_bZTWyxCPw7i8mjfFg170iBht7t-z3GIl_ay9XBv1cqfEQPoRieQ243XBeQkf28imOSyTxnXyCI9-btGQNF-JC1cE2SoTqy_VhSYhT0HIFDOAYtOtyqS9j0of29kGzULlw09QpuXxKvg7EdOGJ5gZ8yQTzv5Ztl1fbzeFF4i7MzAS0w6yHoWMOCu1apOzbBO7nmRn0D4U35LAFy8_FhP_7_fb",
+  "telephone": "+52-55-1234-5678",
+  "email": "hola@luminasalon.mx",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Av. Presidente Masaryk 123",
+    "addressLocality": "Ciudad de México",
+    "addressRegion": "CDMX",
+    "postalCode": "11560",
+    "addressCountry": "MX"
+  },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+    "opens": "09:00",
+    "closes": "20:00"
+  }],
+  "priceRange": "$$"
+}
+</script>
+
+<!-- GSAP for Premium Animations -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- EmailJS: envía el correo de confirmación de la cita desde el navegador,
+     sin necesidad de un backend. Ver configuración e instrucciones junto a
+     WHATSAPP_NUMBER más abajo, en el <script> principal. -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Subconjunto de Material Symbols: solo los 24 íconos que usa el sitio
+     (en vez de la familia completa, que trae miles de glifos). Auditado
+     contra cada data-icon y cada texto de ícono del archivo. Si agregas
+     un ícono nuevo, súmalo aquí a icon_names o no se va a ver. -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;icon_names=arrow_forward,arrow_upward,cake,calendar_month,call,check_circle,close,diversity_1,east,error,event_available,expand_less,expand_more,home,location_on,menu,phone_iphone,progress_activity,schedule,sentiment_satisfied,spa,star,timer,touch_app,zoom_in&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root{
+            --rosa: #E4E2DD;
+            --rosa-suave: #F5F3EE;
+            --blanco: #FFFFFF;
+            --dorado: #6f5957;
+            --negro: #1A1A1A;
+            --gris-ocupado: #C9C9C9;
+            --gris-fondo: #F4F4F4;
+        }
+
+        /* Fluidez táctil en celular: quita el "flash" gris al tocar,
+           evita el retraso de ~300ms antes de registrar un tap, y da
+           scroll con inercia nativa en las listas internas. */
+        html{ -webkit-tap-highlight-color: transparent; }
+        a, button, [role="button"]{ touch-action: manipulation; }
+        .horarios-lista, .mobile-nav{ -webkit-overflow-scrolling: touch; }
+        @media (max-width: 767px){
+            body{ overscroll-behavior-y: contain; }
+        }
+
+        .cal-contenedor{ width:100%; max-width: 480px; margin: 0 auto; }
+        .calendario{ background: transparent; border-radius: 18px; padding: 16px; margin-bottom: 16px; }
+        .cal-header{ display:flex; align-items:center; justify-content:space-between; margin-bottom: 16px; }
+        .cal-header button{ background:none; border:none; font-size: 18px; color: var(--negro); cursor:pointer; padding: 6px 10px; border-radius: 8px; }
+        .cal-header button:hover{ background: var(--rosa); }
+        .cal-mes{ font-weight:600; font-size: 15px; text-transform: capitalize; }
+        .cal-dias-semana{ display:grid; grid-template-columns: repeat(7, 1fr); text-align:center; font-size: 11px; color:#999; margin-bottom: 6px; }
+        .cal-grid{ display:grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+        .cal-dia{ aspect-ratio: 1; display:flex; align-items:center; justify-content:center; border-radius: 50%; font-size: 13px; cursor:pointer; border:none; background:transparent; color: var(--negro); transition: background .15s ease, color .15s ease; }
+        .cal-dia:disabled{ color:#DDD; cursor:default; }
+        .cal-dia.hoy{ border: 1.5px solid var(--dorado); }
+        .cal-dia:not(:disabled):hover{ background: var(--rosa); }
+        .cal-dia.seleccionado{ background: var(--dorado); color: var(--blanco); font-weight:600; }
+        .horarios-wrap{ display:none; }
+        .horarios-wrap.visible{ display:block; }
+        .horarios-titulo{ font-size: 14px; font-weight:600; margin-bottom: 12px; color:#555; }
+        .horarios-lista{ display:flex; flex-direction:column; gap: 8px; max-height: 140px; overflow-y: auto; padding-right: 4px; overscroll-behavior: contain; }
+        .horario{ position:relative; display:flex; align-items:center; justify-content:center; padding: 12px; border-radius: 12px; font-size: 14px; font-weight:500; background: var(--gris-fondo); color: var(--negro); cursor:pointer; border: 1.5px solid transparent; transition: border-color .15s ease, background .15s ease; }
+        .horario:hover{ border-color: var(--dorado); }
+        .horario.seleccionado{ background: var(--rosa); border-color: var(--dorado); }
+        .horario.ocupado{ color: var(--gris-ocupado); background: var(--gris-fondo); cursor:not-allowed; pointer-events:none; }
+        .horario.ocupado::after{ content:""; position:absolute; left: 12px; right: 12px; top: 50%; height: 1.5px; background: var(--gris-ocupado); }
+        .cal-boton-confirmar{ width:100%; margin-top: 20px; padding: 14px; border:none; border-radius: 12px; background: var(--negro); color: var(--blanco); font-size: 15px; font-weight:600; cursor:pointer; transition: opacity .15s ease; }
+        .cal-boton-confirmar:disabled{ background: var(--gris-ocupado); cursor:not-allowed; }
+        .cal-aviso{ text-align:center; font-size: 12px; color:#999; margin-top: 10px; }
+        /* font-size 16px: si es menor, Safari en iOS hace zoom automático al
+           enfocar el campo (se siente como que la página "salta"). */
+        .campo-reserva{ width:100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #E4E2DD; font-size: 16px; background: #fff; }
+        .campo-reserva:focus{ outline: none; border-color: var(--dorado); }
+
+        /* Campo de teléfono con selector de país (bandera + código) */
+        .campo-telefono-grupo{ display:flex; gap: 8px; align-items:stretch; position: relative; }
+        .selector-pais{ display:flex; align-items:center; gap: 6px; padding: 0 10px; border-radius: 12px; border: 1.5px solid #E4E2DD; background: #fff; cursor:pointer; font-size: 14px; white-space:nowrap; flex-shrink:0; }
+        .selector-pais:hover{ border-color: var(--dorado); }
+        .selector-pais .bandera{ font-size: 18px; line-height:1; }
+        .selector-pais .caret{ font-size: 16px; color:#999; }
+        .selector-pais-lista{ display:none; position:absolute; top: calc(100% + 6px); left: 0; z-index: 20; background:#fff; border:1.5px solid #E4E2DD; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.12); min-width: 220px; max-height: 220px; overflow-y:auto; padding: 6px; }
+        .selector-pais-lista.visible{ display:block; }
+        .selector-pais-opcion{ display:flex; align-items:center; gap: 8px; width:100%; text-align:left; padding: 8px 10px; border-radius: 8px; border:none; background:none; cursor:pointer; font-size: 14px; color: var(--negro); }
+        .selector-pais-opcion:hover{ background: var(--gris-fondo); }
+        .input-telefono-numero{ flex:1; min-width: 0; }
+        .campo-error{ display:none; align-items:center; gap: 6px; color:#C0392B; font-size: 12px; margin-top: 6px; }
+        .campo-error.visible{ display:flex; }
+        .campo-reserva.campo-invalido{ border-color:#C0392B; }
+
+        /* Calendario más grande y cómodo en pantallas de escritorio */
+        @media (min-width: 768px){
+            .cal-dia{ font-size: 16px; }
+            .cal-mes{ font-size: 18px; }
+            .cal-header button{ font-size: 22px; }
+            .cal-dias-semana{ font-size: 12px; }
+            .horario{ font-size: 15px; padding: 14px 10px; }
+            .horarios-lista{ max-height: 260px; }
+        }
+
+        .mobile-nav{
+            display: flex;
+            flex-direction: column;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(-6px);
+            transition: max-height .35s cubic-bezier(.4,0,.2,1), opacity .25s ease, transform .25s ease;
+        }
+        .mobile-nav.visible{
+            max-height: 70vh;
+            opacity: 1;
+            transform: translateY(0);
+            overflow-y: auto;
+        }
+        .mobile-nav a, .mobile-nav button{
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: opacity .3s ease, transform .3s ease;
+        }
+        .mobile-nav.visible a, .mobile-nav.visible button{
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .mobile-nav.visible a:nth-child(1), .mobile-nav.visible button:nth-child(1){ transition-delay: .04s; }
+        .mobile-nav.visible a:nth-child(2), .mobile-nav.visible button:nth-child(2){ transition-delay: .08s; }
+        .mobile-nav.visible a:nth-child(3), .mobile-nav.visible button:nth-child(3){ transition-delay: .12s; }
+        .mobile-nav.visible a:nth-child(4), .mobile-nav.visible button:nth-child(4){ transition-delay: .16s; }
+        .mobile-nav.visible a:nth-child(5), .mobile-nav.visible button:nth-child(5){ transition-delay: .20s; }
+        .mobile-nav.visible a:nth-child(6), .mobile-nav.visible button:nth-child(6){ transition-delay: .24s; }
+        .mobile-nav.visible a:nth-child(7), .mobile-nav.visible button:nth-child(7){ transition-delay: .28s; }
+        #mobile-menu-icon{
+            display: inline-block;
+            transition: transform .35s cubic-bezier(.4,0,.2,1);
+        }
+        #mobile-menu-btn[aria-expanded="true"] #mobile-menu-icon{
+            transform: rotate(180deg);
+        }
+        /* Refuerzo: en escritorio el drawer siempre debe quedar oculto,
+           sin importar la clase .visible (ahí la navegación es la barra
+           horizontal, no este menú). */
+        @media (min-width: 768px){
+            .mobile-nav, .mobile-nav.visible{ display: none !important; }
+        }
+
+        /* Abre/cierra los modales de reservas, de promoción, de galería y
+           de preguntas frecuentes con esta única clase, en vez de
+           quitar/poner clases de Tailwind (opacity-0, scale-95, etc.)
+           cada vez: eso obligaba al CDN de Tailwind a reprocesar en cada
+           click, sintiéndose "trabado". Los valores de aquí son
+           exactamente los mismos que ya tenían (opacity-0/scale-95 al
+           cerrar, opacity-100/scale-100 al abrir), solo que ahora los
+           pone esta regla y no Tailwind. */
+        #booking-modal.modal-abierto,
+        #promo-modal.modal-abierto,
+        #galeria-modal.modal-abierto,
+        #faq-modal.modal-abierto{
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #booking-modal-content.modal-abierto,
+        #promo-modal-content.modal-abierto,
+        #galeria-modal-content.modal-abierto,
+        #faq-modal-content.modal-abierto{
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        /* Reserva por pasos en celular: datos -> calendario -> horarios,
+           una sección a la vez. En escritorio (768px+) no aplica: se ve
+           todo junto, como ya estaba. */
+        @media (max-width: 767px){
+            .paso-reserva{ display:none; }
+            .paso-reserva.paso-activo{ display:block; }
+        }
+        .paso-atras{
+            display:inline-flex; align-items:center; gap:2px;
+            background:none; border:none; cursor:pointer; padding:0;
+            margin-bottom:16px; font-size:13px; font-weight:600;
+            color: var(--dorado);
+        }
+        .paso-atras:hover{ text-decoration:underline; }
+        /* El calendario se oculta y en su lugar aparecen los horarios de
+           la fecha elegida (en el mismo lugar, no uno debajo del otro). */
+        .calendario.oculto{ display:none; }
+
+        /* Tarjetas con efecto flotante: crecen al pasar el cursor / primer toque,
+           y muestran su información al hacer click / segundo toque. */
+        .tarjeta-flotante{
+            cursor: pointer;
+            transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
+        }
+        /* will-change solo mientras realmente se va a animar (hover/foco/
+           crecida), no todo el tiempo en las ~12 tarjetas de la página:
+           esto no cambia nada visual, solo evita que el navegador
+           mantenga esa cantidad de capas GPU en memoria todo el rato. */
+        .tarjeta-flotante:hover,
+        .tarjeta-flotante:focus-visible,
+        .tarjeta-flotante.crecida{
+            will-change: transform;
+        }
+        .tarjeta-flotante:focus-visible{
+            outline: 2px solid var(--dorado);
+            outline-offset: 3px;
+        }
+        .tarjeta-flotante .tarjeta-imagen{
+            transition: transform .5s ease;
+        }
+        .tarjeta-flotante.crecida .tarjeta-imagen{
+            transform: scale(1.06);
+        }
+        .tarjeta-flotante .panel-info{
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height .45s ease, opacity .3s ease;
+        }
+        .tarjeta-flotante.expandida .panel-info{
+            max-height: 480px;
+            opacity: 1;
+        }
+        .tarjeta-flotante .pista-toque{
+            transition: opacity .25s ease;
+        }
+        .tarjeta-precio{
+            transition: background-color .4s ease, border-color .4s ease, transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
+            min-height: 480px;
+        }
+        .tarjeta-precio:not(.tarjeta-precio-featured):hover,
+        .tarjeta-precio:not(.tarjeta-precio-featured).crecida{
+            background-color: oklch(93% 0.022 78);
+            border-color: oklch(68% 0.045 75);
+        }
+        .tarjeta-precio-featured:hover,
+        .tarjeta-precio-featured.crecida{
+            background-color: oklch(89% 0.03 78);
+        }
+        .tarjeta-flotante.expandida .pista-toque{
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Variante de tarjeta-flotante para la galería: la tarjeta tiene un
+           tamaño fijo (aspect-ratio), así que el panel de información se
+           superpone sobre la foto en vez de estirar la tarjeta hacia abajo. */
+        .tarjeta-galeria{
+            aspect-ratio: 4 / 5;
+        }
+        .tarjeta-galeria .tarjeta-imagen{
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .tarjeta-galeria .pista-toque{
+            position: absolute;
+            bottom: 14px;
+            left: 14px;
+            z-index: 2;
+        }
+        .tarjeta-galeria .panel-info{
+            position: absolute;
+            inset: auto 0 0 0;
+            max-height: none;
+            padding: 20px 16px 16px;
+            background: linear-gradient(to top, rgba(27,28,25,0.85), rgba(27,28,25,0.35) 70%, transparent);
+            border-radius: 0 0 1rem 1rem;
+        }
+        .tarjeta-galeria .zoom-toque{
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 2;
+        }
+
+        /* Entrada de la página: controlada con CSS puro (no depende de que
+           GSAP cargue a tiempo, o siquiera cargue) para que sea rápida,
+           fluida y nunca se quede atorada en el preloader. */
+        #preloader{
+            transition: opacity .5s cubic-bezier(.4,0,.2,1);
+        }
+        #preloader.oculto{
+            opacity: 0;
+            pointer-events: none;
+        }
+        #preloader-text{
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1);
+        }
+        #preloader-text.visible{
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #preloader-line{
+            width: 0;
+            transition: width .5s cubic-bezier(.4,0,.2,1) .1s;
+        }
+        #preloader-line.visible{
+            width: 72px;
+        }
+        .hero-entrada > *{
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1);
+        }
+        .hero-entrada.visible > *{
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .hero-entrada.visible > *:nth-child(1){ transition-delay: .05s; }
+        .hero-entrada.visible > *:nth-child(2){ transition-delay: .13s; }
+        .hero-entrada.visible > *:nth-child(3){ transition-delay: .21s; }
+        .hero-entrada.visible > *:nth-child(4){ transition-delay: .29s; }
+        .hero-entrada.visible > *:nth-child(5){ transition-delay: .37s; }
+        @media (prefers-reduced-motion: reduce){
+            #preloader, #preloader-text, #preloader-line, .hero-entrada > *{
+                transition: none !important;
+            }
+        }
+
+        /* =========================================================
+           Efectos adicionales: barra de progreso, botón "volver
+           arriba", brillo en botones, zoom suave del hero, acordeón
+           de FAQ animado, apertura de modales con rebote y pulso en
+           WhatsApp. Todo con las mismas transiciones/curvas y colores
+           (--dorado, primary) que ya usaba la página.
+           ========================================================= */
+
+        #barra-progreso{
+            position: fixed;
+            top: 0; left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--dorado), #D4AF37);
+            z-index: 80;
+            transition: width .1s linear;
+        }
+        @media (prefers-reduced-motion: reduce){
+            #barra-progreso{ transition: none; }
+        }
+
+        #boton-arriba{
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: opacity .3s ease, transform .3s ease;
+        }
+        #boton-arriba.visible{
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .nav-link-desktop{ position: relative; }
+        .nav-link-desktop::after{
+            content: "";
+            position: absolute;
+            left: 50%; right: 50%;
+            bottom: -2px;
+            height: 2px;
+            background: var(--dorado);
+            transition: left .3s cubic-bezier(.4,0,.2,1), right .3s cubic-bezier(.4,0,.2,1);
+        }
+        .nav-link-desktop:hover::after{ left: 0; right: 0; }
+
+        .btn-brillo{ position: relative; overflow: hidden; }
+        .btn-brillo::before{
+            content: "";
+            position: absolute;
+            top: 0; left: -75%;
+            width: 50%; height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,.35), transparent);
+            transform: skewX(-20deg);
+            transition: left .6s ease;
+            pointer-events: none;
+        }
+        .btn-brillo:hover::before{ left: 125%; }
+        @media (prefers-reduced-motion: reduce){
+            .btn-brillo::before{ transition: none; display: none; }
+        }
+
+        @keyframes hero-kenburns{
+            0%{ transform: scale(1); }
+            100%{ transform: scale(1.08); }
+        }
+        .hero-fondo-kenburns{
+            animation: hero-kenburns 22s ease-in-out infinite alternate;
+        }
+        @media (prefers-reduced-motion: reduce){
+            .hero-fondo-kenburns{ animation: none; }
+        }
+
+        /* Tarjetas de estadísticas del hero: efecto de inclinación 3D
+           sutil al pasar el cursor (o al enfocarlas con teclado). */
+        .stat-3d-grid{
+            perspective: 1200px;
+        }
+        .stat-3d-card{
+            transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease, border-color .3s ease;
+            transform-style: preserve-3d;
+        }
+        .stat-3d-card:hover,
+        .stat-3d-card:focus-visible{
+            will-change: transform;
+            transform: rotateX(8deg) rotateY(-8deg) translateY(-6px) scale(1.04);
+            box-shadow: 0 25px 45px rgba(112,104,98,0.22);
+            border-color: var(--dorado);
+            outline: none;
+        }
+        @media (prefers-reduced-motion: reduce){
+            .stat-3d-card{ transition: none; }
+            .stat-3d-card:hover, .stat-3d-card:focus-visible{ transform: none; }
+        }
+
+        .faq-respuesta{
+            max-height: 500px;
+            opacity: 1;
+            overflow: hidden;
+            transition: max-height .4s cubic-bezier(.4,0,.2,1), opacity .3s ease, margin-top .4s ease, padding-top .4s ease;
+        }
+        .faq-respuesta.faq-cerrada{
+            max-height: 0;
+            opacity: 0;
+            margin-top: 0;
+            padding-top: 0;
+            border-top-color: transparent;
+        }
+        @media (prefers-reduced-motion: reduce){
+            .faq-respuesta{ transition: none; }
+        }
+
+        /* Mismo tiempo/propiedades que ya tenían (Tailwind transition-all
+           duration-200): solo se afina la curva para que el modal tenga
+           un ligero rebote elegante al abrir, en vez de una curva plana. */
+        #booking-modal-content,
+        #promo-modal-content,
+        #galeria-modal-content,
+        #faq-modal-content{
+            transition-timing-function: cubic-bezier(.34,1.56,.64,1);
+        }
+
+        #whatsapp-float::before{
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background: #25D366;
+            opacity: .6;
+            z-index: -1;
+            animation: whatsapp-pulso 2.2s ease-out infinite;
+        }
+        @keyframes whatsapp-pulso{
+            0%{ transform: scale(1); opacity: .5; }
+            100%{ transform: scale(1.8); opacity: 0; }
+        }
+        @media (prefers-reduced-motion: reduce){
+            #whatsapp-float::before{ display: none; }
+        }
+
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#E4DED3",
+                      "on-secondary-fixed-variant": "#494458",
+                      "inverse-primary": "#D8D2C8",
+                      "surface-container": "#f0eee9",
+                      "secondary-fixed": "#e7def8",
+                      "background": "#fbf9f4",
+                      "tertiary": "#735c00",
+                      "surface-container-highest": "#e4e2dd",
+                      "on-secondary-container": "#665f75",
+                      "on-surface": "#1b1c19",
+                      "on-tertiary-fixed": "#241a00",
+                      "on-tertiary-fixed-variant": "#574500",
+                      "on-tertiary-container": "#775e00",
+                      "primary-fixed": "#EFE9DD",
+                      "outline-variant": "#D2CBC5",
+                      "primary": "#6f5957",
+                      "error-container": "#ffdad6",
+                      "on-background": "#1b1c19",
+                      "secondary": "#615b71",
+                      "primary-fixed-dim": "#D8D2C8",
+                      "surface-container-high": "#eae8e3",
+                      "inverse-surface": "#30312e",
+                      "on-error-container": "#93000a",
+                      "tertiary-fixed": "#ffe088",
+                      "on-surface-variant": "#4f4443",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed": "#271816",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed-dim": "#e9c349",
+                      "on-primary-container": "#725c5a",
+                      "outline": "#817473",
+                      "surface-bright": "#fbf9f4",
+                      "tertiary-container": "#ffda6c",
+                      "surface-tint": "#6f5957",
+                      "secondary-container": "#e5dcf6",
+                      "surface-container-low": "#f5f3ee",
+                      "inverse-on-surface": "#f2f1ec",
+                      "on-primary-fixed-variant": "#564240",
+                      "error": "#ba1a1a",
+                      "on-secondary": "#ffffff",
+                      "surface-variant": "#e4e2dd",
+                      "secondary-fixed-dim": "#cbc3dc",
+                      "surface-dim": "#dbdad5",
+                      "surface": "#fbf9f4",
+                      "on-secondary-fixed": "#1d192b",
+                      "on-tertiary": "#ffffff",
+                      "on-primary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "section-gap": "80px",
+                      "grid-gutter": "24px",
+                      "element-gap": "16px",
+                      "grid-columns": "12",
+                      "container-padding": "24px"
+              },
+              "fontFamily": {
+                      "button-text": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "display-lg": [
+                              "Playfair Display"
+                      ],
+                      "display-lg-mobile": [
+                              "Playfair Display"
+                      ],
+                      "body-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-md": [
+                              "Playfair Display"
+                      ],
+                      "label-caps": [
+                              "Plus Jakarta Sans"
+                      ]
+              },
+              "fontSize": {
+                      "button-text": [
+                              "14px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "36px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased overflow-x-hidden relative">
+
+<!-- Barra de progreso de lectura -->
+<div id="barra-progreso" aria-hidden="true"></div>
+
+<!-- Preloader Elegante -->
+<div id="preloader" class="fixed inset-0 z-[100] bg-surface flex flex-col items-center justify-center" aria-hidden="true">
+    <div class="text-center overflow-hidden">
+        <h1 class="font-headline-md text-headline-md text-primary tracking-widest" id="preloader-text">LUMINA</h1>
+        <div class="h-[1px] bg-primary mt-4 mx-auto" id="preloader-line"></div>
+    </div>
+</div>
+
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md transition-all duration-300" id="main-nav">
+<div class="flex justify-between items-center px-grid-gutter h-20 max-w-7xl mx-auto">
+<button class="text-primary hover:text-primary-fixed-dim transition-colors duration-300 md:hidden scale-95 transition-transform duration-200 p-2 -m-2" id="mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav">
+<span class="material-symbols-outlined" id="mobile-menu-icon">menu</span>
+</button>
+<a class="font-headline-md text-lg sm:text-2xl md:text-headline-md tracking-wide md:tracking-widest whitespace-nowrap text-primary dark:text-primary-fixed-dim scale-95 transition-transform duration-200" href="#hero">LUMINA SALON</a>
+<!-- Desktop Nav -->
+<nav class="hidden md:flex gap-grid-gutter items-center">
+<a class="nav-link-desktop text-primary dark:text-primary-fixed-dim border-b-2 border-primary font-label-caps text-label-caps uppercase hover:text-primary transition-colors duration-300 py-2" href="#hero">Inicio</a>
+<a class="nav-link-desktop text-on-surface-variant dark:text-outline-variant font-label-caps text-label-caps uppercase hover:text-primary transition-colors duration-300 py-2" href="#servicios">Servicios</a>
+<a class="nav-link-desktop text-on-surface-variant dark:text-outline-variant font-label-caps text-label-caps uppercase hover:text-primary transition-colors duration-300 py-2" href="#equipo">Equipo</a>
+<a class="nav-link-desktop text-on-surface-variant dark:text-outline-variant font-label-caps text-label-caps uppercase hover:text-primary transition-colors duration-300 py-2" href="#testimonios">Testimonios</a>
+<a class="nav-link-desktop text-on-surface-variant dark:text-outline-variant font-label-caps text-label-caps uppercase hover:text-primary transition-colors duration-300 py-2" href="#contacto">Contacto</a>
+<a class="nav-link-desktop text-on-surface-variant dark:text-outline-variant font-label-caps text-label-caps uppercase hover:text-primary transition-colors duration-300 py-2 pl-3 -ml-3 border-l border-surface-container-highest" href="#galeria">Galería</a>
+<a class="nav-link-desktop text-on-surface-variant dark:text-outline-variant font-label-caps text-label-caps uppercase hover:text-primary transition-colors duration-300 py-2" href="#faq">FAQ</a>
+</nav>
+<a class="text-primary hover:text-primary-fixed-dim transition-colors duration-300 scale-95 transition-transform duration-200 p-2 -m-2" id="call-link" href="tel:+525512345678" aria-label="Llamar al salón">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+</a>
+<button class="btn-brillo hidden md:inline-flex bg-primary hover:bg-surface-tint text-on-primary font-button-text text-label-caps uppercase tracking-widest px-5 py-2.5 rounded-full transition-colors duration-300 items-center" data-open-booking data-service="No estoy segura / Quiero más información">Agendar cita</button>
+</div>
+<!-- Mobile Nav (drawer) -->
+<nav class="mobile-nav md:hidden flex-col gap-1 px-grid-gutter pb-4 bg-surface/95" id="mobile-nav">
+<a class="text-on-surface font-label-caps text-label-caps uppercase py-3 border-b border-surface-container-highest" href="#hero">Inicio</a>
+<a class="text-on-surface font-label-caps text-label-caps uppercase py-3 border-b border-surface-container-highest" href="#servicios">Servicios</a>
+<a class="text-on-surface font-label-caps text-label-caps uppercase py-3 border-b border-surface-container-highest" href="#equipo">Equipo</a>
+<a class="text-on-surface font-label-caps text-label-caps uppercase py-3 border-b border-surface-container-highest" href="#testimonios">Testimonios</a>
+<a class="text-on-surface font-label-caps text-label-caps uppercase py-3 border-b border-surface-container-highest" href="#contacto">Contacto</a>
+<a class="text-on-surface font-label-caps text-label-caps uppercase py-3 border-b border-surface-container-highest" href="#galeria">Galería</a>
+<a class="text-on-surface font-label-caps text-label-caps uppercase py-3 border-b border-surface-container-highest" href="#faq">FAQ</a>
+<button class="btn-brillo w-full mt-4 bg-primary text-on-primary font-button-text text-label-caps uppercase tracking-widest px-5 py-3.5 rounded-full transition-colors duration-300 flex items-center justify-center gap-2" data-open-booking data-service="No estoy segura / Quiero más información">
+Agendar cita
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</nav>
+</header>
+<!-- Floating WhatsApp Button -->
+<a class="fixed bottom-6 md:bottom-8 right-6 md:right-8 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-[0_10px_30px_rgba(112,104,98,0.2)] hover:scale-110 transition-transform duration-300 flex items-center justify-center" id="whatsapp-float" href="https://wa.me/525512345678?text=Hola%2C%20quisiera%20agendar%20una%20cita" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+<svg fill="currentColor" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.347-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.876 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"></path>
+</svg>
+</a>
+<!-- Botón flotante "volver arriba" -->
+<button id="boton-arriba" class="fixed bottom-6 md:bottom-8 left-6 md:left-8 z-40 bg-primary hover:bg-surface-tint text-on-primary p-3 rounded-full shadow-[0_10px_30px_rgba(112,104,98,0.2)] transition-colors duration-300 flex items-center justify-center" aria-label="Volver al inicio de la página">
+<span class="material-symbols-outlined" data-icon="arrow_upward">arrow_upward</span>
+</button>
+<!-- HERO SECTION -->
+<section class="relative min-h-screen flex items-center pt-28 pb-16 lg:pt-24 lg:pb-16 px-container-padding overflow-hidden" id="hero">
+<div class="absolute top-1/2 left-0 -translate-y-1/2 -translate-x-1/3 w-[32rem] h-[32rem] bg-primary-container/25 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+<div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10">
+<!-- Aviso de demo: primero que se ve al entrar, en cualquier tamaño de
+     pantalla. Quítalo junto con la nota del footer y la etiqueta de
+     "Testimonios de ejemplo" al personalizar el sitio para un cliente real. -->
+<div class="lg:col-span-2 -mt-2 mb-1">
+<span class="inline-flex items-center gap-1.5 bg-primary/10 border border-primary/30 text-primary font-label-caps text-[10px] uppercase tracking-widest rounded-full px-3 py-1.5">
+<span class="material-symbols-outlined text-xs" data-icon="check_circle" aria-hidden="true" style="font-size:14px;">check_circle</span>
+Demo — contenido, precios e imágenes de ejemplo
+</span>
+</div>
+<div class="hero-entrada flex flex-col items-center lg:items-start text-center lg:text-left gap-element-gap order-2 lg:order-1">
+<div class="flex items-center gap-3">
+<span class="w-8 h-px bg-primary/50"></span>
+<span class="font-label-caps text-label-caps text-primary tracking-widest uppercase">Santuario de Belleza</span>
+</div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">Lumina Salon:<br/>Tu belleza, nuestra inspiración</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">Descubre un espacio diseñado para la serenidad y el cuidado personal. Experimenta la hospitalidad boutique con resultados de alta precisión.</p>
+<div class="flex flex-col sm:flex-row items-center gap-4 mt-2">
+<button class="btn-brillo bg-primary hover:bg-surface-tint text-on-primary font-button-text text-button-text px-8 py-4 rounded-full transition-all duration-300 shadow-md hover:shadow-lg flex items-center gap-2" data-open-booking data-service="No estoy segura / Quiero más información">
+                Agendar cita
+                <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<a href="#servicios" class="border-2 border-primary text-primary hover:bg-primary hover:text-white font-button-text text-button-text px-8 py-4 rounded-full transition-all duration-300 flex items-center gap-2">
+                Ver Servicios
+                <span class="material-symbols-outlined text-sm" data-icon="spa">spa</span>
+</a>
+</div>
+<div class="stat-3d-grid grid grid-cols-2 gap-4 mt-6 w-full max-w-md mx-auto lg:mx-0">
+<div class="stat-3d-card bg-surface border border-surface-container-highest rounded-2xl shadow-md p-4 flex flex-col items-center lg:items-start gap-1 text-center lg:text-left" tabindex="0">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="diversity_1">diversity_1</span>
+<strong class="font-headline-md text-2xl text-on-surface">500+</strong>
+<span class="font-label-caps text-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant">Clientas felices</span>
+</div>
+<div class="stat-3d-card bg-surface border border-surface-container-highest rounded-2xl shadow-md p-4 flex flex-col items-center lg:items-start gap-1 text-center lg:text-left" tabindex="0">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="star">star</span>
+<strong class="font-headline-md text-2xl text-on-surface">4.6</strong>
+<span class="font-label-caps text-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant">Calificación Google</span>
+</div>
+<div class="stat-3d-card bg-surface border border-surface-container-highest rounded-2xl shadow-md p-4 flex flex-col items-center lg:items-start gap-1 text-center lg:text-left" tabindex="0">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="calendar_month">calendar_month</span>
+<strong class="font-headline-md text-2xl text-on-surface">8+</strong>
+<span class="font-label-caps text-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant">Años de experiencia</span>
+</div>
+<div class="stat-3d-card bg-surface border border-surface-container-highest rounded-2xl shadow-md p-4 flex flex-col items-center lg:items-start gap-1 text-center lg:text-left" tabindex="0">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="sentiment_satisfied">sentiment_satisfied</span>
+<strong class="font-headline-md text-2xl text-on-surface">98%</strong>
+<span class="font-label-caps text-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant">Satisfacción</span>
+</div>
+</div>
+<p class="font-body-md text-[11px] text-on-surface-variant/60 mt-2 w-full max-w-md mx-auto lg:mx-0 text-center lg:text-left">Cifras de ejemplo — se sustituyen por las reales de tu negocio.</p>
+</div>
+<div class="relative order-1 lg:order-2">
+<div class="w-full rounded-[2rem] overflow-hidden shadow-2xl aspect-[4/5] sm:aspect-[3/4] lg:aspect-[4/5] relative">
+<div class="hero-fondo-kenburns absolute inset-0 bg-cover bg-center" role="img" aria-label="Interior de un salón de belleza minimalista y luminoso, con tonos beige y rosa pálido y acentos dorados." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBHDgY8YtUrJeO8FkvNZA2wk4xeaDbMLvygszSUo2A_wTsQrMrK7ix_bZTWyxCPw7i8mjfFg170iBht7t-z3GIl_ay9XBv1cqfEQPoRieQ243XBeQkf28imOSyTxnXyCI9-btGQNF-JC1cE2SoTqy_VhSYhT0HIFDOAYtOtyqS9j0of29kGzULlw09QpuXxKvg7EdOGJ5gZ8yQTzv5Ztl1fbzeFF4i7MzAS0w6yHoWMOCu1apOzbBO7nmRn0D4U35LAFy8_FhP_7_fb')"></div>
+</div>
+<!-- Insignia de calificación de Google, flotando sobre la esquina de la foto -->
+<div class="absolute top-5 left-5 lg:top-6 lg:left-6 z-20 bg-surface/90 backdrop-blur-md border border-surface-container-highest rounded-full pl-3 pr-4 py-2 shadow-lg flex items-center gap-2">
+<span class="text-[#D4AF37] text-sm tracking-tight" aria-hidden="true">★★★★★</span>
+<span class="font-body-md text-xs text-on-surface-variant whitespace-nowrap">4.6 · 247 reseñas <span class="text-on-surface-variant/50">(ejemplo)</span></span>
+</div>
+</div>
+</div>
+</section>
+<!-- SOBRE NOSOTROS -->
+<section class="py-section-gap px-container-padding bg-surface-bright relative" id="sobre-nosotros">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-grid-gutter items-center">
+<div class="order-2 md:order-1 relative rounded-lg overflow-hidden h-[500px] shadow-[0_10px_30px_rgba(112,104,98,0.08)]">
+<img class="object-cover w-full h-full" alt="Sala de tratamiento del spa con cama blanca, iluminación cálida y flores de lavanda sobre una mesa de piedra." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtkZCcgI_4KiFVOhtDa1-RqwzGFfPpiP4QVH4JyRGjmXDmj4vWAo9Jj-ws_OtsnsxthBKHEve7w5wUrcTUCF03XyTF82Lgo_1xahSzcErv9bjkhw9NOt3kHmxO8mz_kJE9WriRbY2YMJmesv-twzWmjcoPmnTuuPqwjhAOYaMiQdetr7UGQH51ei3tOq3iHIYTFNOZz5tfbuskcsqKL4_tBZrgv-oS45f4UAWN63QjiDYZBy3zcG79ItPJnWcKq98dJvbK2722VdL8" loading="lazy" decoding="async"/>
+</div>
+<div class="order-1 md:order-2 flex flex-col gap-element-gap md:pl-12">
+<h2 class="font-headline-md text-headline-md text-on-surface">Un refugio para tu esencia</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">En Lumina Salon, creemos que la belleza es una extensión de tu bienestar interior. Hemos creado más que un salón de belleza; hemos diseñado un santuario donde cada detalle, desde la iluminación cálida hasta nuestras selectas esencias, está pensado para brindarte paz.</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Nuestro equipo de expertos combina técnicas de precisión clínica con la calidez de la hospitalidad boutique, asegurando que cada visita sea una experiencia transformadora tanto física como emocionalmente.</p>
+<div class="mt-4">
+<a class="text-primary font-button-text text-button-text hover:text-surface-tint flex items-center gap-2 border-b border-primary pb-1 w-fit transition-colors" href="#servicios">
+                        Conoce nuestra filosofía
+                        <span class="material-symbols-outlined text-sm" data-icon="east">east</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- SERVICIOS -->
+<section class="py-section-gap px-container-padding bg-background" id="servicios">
+<div class="max-w-7xl mx-auto text-center mb-16">
+<span class="font-label-caps text-label-caps text-primary tracking-widest uppercase block mb-4">Experiencias</span>
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">Nuestros Servicios</h2>
+</div>
+<div class="stat-3d-grid max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-grid-gutter">
+<!-- Servicio 1 -->
+<div class="tarjeta-flotante bg-surface rounded-[2rem] overflow-hidden shadow-[0_10px_30px_rgba(112,104,98,0.05)] flex flex-col h-full border border-transparent" data-tarjeta-flotante tabindex="0" role="button" aria-expanded="false" aria-label="Ver más sobre Diseño de Cabello">
+<div class="h-64 overflow-hidden">
+<img class="tarjeta-imagen object-cover w-full h-full" alt="Estilista peinando un cabello largo, sano y brillante en ondas suaves." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYkAEIkuiL3E-T02NitwnBur4REBD4Y6Z_jAfnsEt1vjVuJ_z77A3VlNoOvAVnkObvuqq_ePWNFc_Duu1gXBQu1D7hzeSKpEC_pvpoBv-qBs_SbDTzpHSGeUsxKh-pCuR6s1b-LtLHpogKRawU7lnpw8y1AokAjDrFYT7TUPiqigaI09vkWLuRsj4BnzN5g4GRCscZKPudOd0TdGIQrADoDbX5WGIQhE5e-Ilecd-bi8ZXpeqKxtlqMWCWEm-Oplu-TYIuk8LxMDCi" loading="lazy" decoding="async"/>
+</div>
+<div class="p-8 flex flex-col flex-grow">
+<h3 class="font-headline-md text-2xl text-on-surface mb-2">Diseño de Cabello</h3>
+<div class="flex items-center gap-3 text-sm text-on-surface-variant mb-3">
+<span class="font-button-text text-primary">Desde $850 MXN</span>
+<span class="w-1 h-1 rounded-full bg-on-surface-variant/40" aria-hidden="true"></span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>60–90 min</span>
+</div>
+<span class="pista-toque font-label-caps text-label-caps text-primary/70 uppercase tracking-widest flex items-center gap-1 mt-1"><span class="material-symbols-outlined text-sm" data-icon="touch_app">touch_app</span> Toca para ver más</span>
+<div class="panel-info">
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 mt-3">Cortes personalizados, colorimetría experta y tratamientos de hidratación profunda para un cabello radiante y lleno de vida.</p>
+<div class="pt-4 border-t border-surface-container-highest">
+<button class="text-primary font-button-text text-button-text hover:text-surface-tint uppercase tracking-widest text-xs" data-open-booking data-service="Diseño de Cabello">Reservar este servicio</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Servicio 2 -->
+<div class="tarjeta-flotante bg-surface rounded-[2rem] overflow-hidden shadow-[0_10px_30px_rgba(112,104,98,0.05)] flex flex-col h-full border border-transparent" data-tarjeta-flotante tabindex="0" role="button" aria-expanded="false" aria-label="Ver más sobre Spa de Uñas">
+<div class="h-64 overflow-hidden">
+<img class="tarjeta-imagen object-cover w-full h-full" alt="Manicura minimalista en tono lavanda pastel sobre tela beige." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAskHwGwWCSoVg5mx1qAlF27ym9euw6sbo09Kcf6nl3RLz-bPn7YOmImFnhzmnYpxq3WraGrP9ExKtNa_Yj0uwj-dBNc4G3Db6tZGbOEf8naTshk0iArKnlkwWWfdaUXsVhYUJlYBzH1u3RmjUAbY0tKytCSPH6LC_Dc4SxFzKmjvlEKJTUi97xaKrZQcbVLPtopW_1BjMPAhtOC_UUPMMt0rLxkp0RYZ0JsFyNV70klkKhVvAk4aBO4vniJLuQe0oZxm7eMjur2me2" loading="lazy" decoding="async"/>
+</div>
+<div class="p-8 flex flex-col flex-grow">
+<h3 class="font-headline-md text-2xl text-on-surface mb-2">Spa de Uñas</h3>
+<div class="flex items-center gap-3 text-sm text-on-surface-variant mb-3">
+<span class="font-button-text text-primary">Desde $450 MXN</span>
+<span class="w-1 h-1 rounded-full bg-on-surface-variant/40" aria-hidden="true"></span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>45 min</span>
+</div>
+<span class="pista-toque font-label-caps text-label-caps text-primary/70 uppercase tracking-widest flex items-center gap-1 mt-1"><span class="material-symbols-outlined text-sm" data-icon="touch_app">touch_app</span> Toca para ver más</span>
+<div class="panel-info">
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 mt-3">Manicura y pedicura clínica con acabados impecables. Utilizamos productos premium para la salud y belleza de tus manos y pies.</p>
+<div class="pt-4 border-t border-surface-container-highest">
+<button class="text-primary font-button-text text-button-text hover:text-surface-tint uppercase tracking-widest text-xs" data-open-booking data-service="Spa de Uñas">Reservar este servicio</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Servicio 3 -->
+<div class="tarjeta-flotante bg-surface rounded-[2rem] overflow-hidden shadow-md flex flex-col h-full border border-[oklch(68%_0.045_75)]" data-tarjeta-flotante tabindex="0" role="button" aria-expanded="false" aria-label="Ver más sobre Cuidado Facial">
+<div class="h-72 overflow-hidden relative">
+<div class="absolute top-4 left-4 bg-[oklch(93%_0.022_78)] text-[oklch(48%_0.05_70)] border border-[oklch(68%_0.045_75)] px-4 py-1 rounded-full font-label-caps text-xs tracking-widest shadow-sm z-10">Más Solicitado</div>
+<img class="tarjeta-imagen object-cover w-full h-full" alt="Esteticista aplicando un masaje facial relajante a una clienta con piel luminosa." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7sel-XTqEuHWuKrMsEnZv-TTWpOxCPvOdXvCxHdInkBi1O0L4O5-YGVA9KuyUnxoJfUUgcT6jwSP0eDLN9rGjBxLzP89OA0YBc0pgyenM_HqmygZGk4Fg510raEKv3nOZYXGzj24GP_llryF4LfwMoXR6L45rsT47nCuT82YMSf6gxQZRd2cGuull-yErbNUCSt8bdZdwjLM3ltd0EEM0RtnTKCeFdnzDf1GqHV5veKznXwISjor6ygAG3ukXOs1h6GoXWHW9B-ea" loading="lazy" decoding="async"/>
+</div>
+<div class="p-8 flex flex-col flex-grow">
+<h3 class="font-headline-md text-2xl text-on-surface mb-2">Cuidado Facial</h3>
+<div class="flex items-center gap-3 text-sm text-on-surface-variant mb-3">
+<span class="font-button-text text-primary">Desde $950 MXN</span>
+<span class="w-1 h-1 rounded-full bg-on-surface-variant/40" aria-hidden="true"></span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>60 min</span>
+</div>
+<span class="pista-toque font-label-caps text-label-caps text-primary/70 uppercase tracking-widest flex items-center gap-1 mt-1"><span class="material-symbols-outlined text-sm" data-icon="touch_app">touch_app</span> Toca para ver más</span>
+<div class="panel-info">
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 mt-3">Limpiezas profundas, terapias de hidratación y tratamientos antiedad personalizados para revelar la luminosidad natural de tu piel.</p>
+<div class="pt-4 border-t border-surface-container-highest">
+<button class="text-primary font-button-text text-button-text hover:text-surface-tint uppercase tracking-widest text-xs" data-open-booking data-service="Cuidado Facial">Reservar este servicio</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Modal de Galería -->
+<div id="galeria-modal" class="fixed inset-0 z-[65] bg-on-surface/80 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200 flex items-center justify-center px-4 py-8">
+<div class="bg-surface w-full max-w-6xl rounded-3xl p-6 md:p-10 transform scale-95 opacity-0 transition-all duration-200 shadow-2xl relative max-h-[90vh] overflow-y-auto" id="galeria-modal-content">
+<button id="close-galeria-modal" class="absolute top-3 right-3 p-2.5 text-on-surface hover:text-primary transition-colors z-10" aria-label="Cerrar">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div id="galeria">
+<div class="max-w-7xl mx-auto text-center mb-12">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Nuestra Magia en Acción</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto">Un vistazo a las transformaciones y momentos de cuidado creados en nuestro santuario.</p>
+</div>
+<div class="stat-3d-grid max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+<!-- Foto 1: Balayage -> Diseño de Cabello -->
+<div class="tarjeta-flotante tarjeta-galeria rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(112,104,98,0.05)] relative" data-tarjeta-flotante tabindex="0" role="button" aria-expanded="false" aria-label="Ver información de esta transformación de balayage">
+<img class="tarjeta-imagen object-cover" alt="Transformación de balayage: cabello largo y ondulado que pasa de raíz oscura a puntas rubias." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtGteaTv6oDKMxAfatTlGqXBLYVSez9tu8fD8D1UezxI6xT618Tj2dVCxu6W3JPgd7SmZ8H6PRn2dkICHqblek1iq_WTgji53Cp0S4kWdXDFfG5EJJJWF-W4xi0gzzXBmcIncgv2rgBjGx_ije62CaiTm7cm-nldhVxLZzL0R3P5c5is3cqGxfBLS9aJnuK0_JVCtnYCbku46KQ-ZM3R0l7M7pjs9tv9KwVIttty5tBSvFw0KKD_39-pjwqX0MjmXwK3rZLGmoKdMY" loading="lazy" decoding="async"/>
+<span class="pista-toque material-symbols-outlined text-white text-xl drop-shadow" data-icon="touch_app">touch_app</span>
+<button class="zoom-toque bg-on-surface/50 text-white rounded-full w-8 h-8 flex items-center justify-center backdrop-blur-sm" data-open-lightbox aria-label="Ver imagen completa">
+<span class="material-symbols-outlined text-base" data-icon="zoom_in">zoom_in</span>
+</button>
+<div class="panel-info flex flex-col items-start gap-2">
+<p class="font-body-md text-sm text-white">Transformación de color, de raíz a puntas.</p>
+<button class="font-button-text text-xs uppercase tracking-widest text-white border-b border-white/60 pb-0.5" data-open-booking data-service="Diseño de Cabello">Reservar Diseño de Cabello</button>
+</div>
+</div>
+<!-- Foto 2: Maquillaje -> Especial Novias -->
+<div class="tarjeta-flotante tarjeta-galeria rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(112,104,98,0.05)] relative" data-tarjeta-flotante tabindex="0" role="button" aria-expanded="false" aria-label="Ver información de este maquillaje">
+<img class="tarjeta-imagen object-cover" alt="Maquillaje natural con piel luminosa, rubor rosado suave y labial nude." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdQM_MYgprO9AQKq7En8Xy109EsFCbGHllSgljmodFv-DuO3mza_87lOtGUw_hTROHg1Sz1_0j57Z6j956ZC6pMu4UFzgPNEWtXmFPeKbVFcF5_bxDXR6fEOEBfXPDezuONLLnbm2MZF9m4oLp9dXTh1hUo8lMqXEObXyWkgbOnPVDb7fiQNMjBwx7cFcTIXVUNX_QAxTQajCeHMwDVoZkFrs72JxUBiSgYA4WxQztABS2qzxXiv59EseudWFXcarbcn4XxEv_Vgjz" loading="lazy" decoding="async"/>
+<span class="pista-toque material-symbols-outlined text-white text-xl drop-shadow" data-icon="touch_app">touch_app</span>
+<button class="zoom-toque bg-on-surface/50 text-white rounded-full w-8 h-8 flex items-center justify-center backdrop-blur-sm" data-open-lightbox aria-label="Ver imagen completa">
+<span class="material-symbols-outlined text-base" data-icon="zoom_in">zoom_in</span>
+</button>
+<div class="panel-info flex flex-col items-start gap-2">
+<p class="font-body-md text-sm text-white">Maquillaje incluido en el paquete de novia.</p>
+<button class="font-button-text text-xs uppercase tracking-widest text-white border-b border-white/60 pb-0.5" data-open-booking data-service="Especial Novias ($5,500 MXN)">Ver Especial Novias</button>
+</div>
+</div>
+<!-- Foto 3: Uñas -> Spa de Uñas -->
+<div class="tarjeta-flotante tarjeta-galeria rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(112,104,98,0.05)] relative" data-tarjeta-flotante tabindex="0" role="button" aria-expanded="false" aria-label="Ver información de este diseño de uñas">
+<img class="tarjeta-imagen object-cover" alt="Diseño de uñas almendradas con base nude y acentos de hoja dorada." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrZbv7hZTFyepmJI9t-V-vJK7xlw3WNypElabgGqV7EbpWx0HfHNlJ7WsSYXUIN-mU7MdfjoUV-W-yAKYBlzNJLyh8oOsj3pTVHtF56gnxTRbYGTZeDlTzW3AsgF-dTlBzaRmnjn8CwrNjxfXJwD822-xQFIHlBTMca_0xCKc24UU8NHznygFbQUVCg7iAh36kGMREJnwsA1dH5evq47fe2_AvxTPCrM0BPYT2wRYfdAKVS4K00Kaw27TuWa71MPYorZ98LE1KWKIl" loading="lazy" decoding="async"/>
+<span class="pista-toque material-symbols-outlined text-white text-xl drop-shadow" data-icon="touch_app">touch_app</span>
+<button class="zoom-toque bg-on-surface/50 text-white rounded-full w-8 h-8 flex items-center justify-center backdrop-blur-sm" data-open-lightbox aria-label="Ver imagen completa">
+<span class="material-symbols-outlined text-base" data-icon="zoom_in">zoom_in</span>
+</button>
+<div class="panel-info flex flex-col items-start gap-2">
+<p class="font-body-md text-sm text-white">Diseño de uñas hecho a mano.</p>
+<button class="font-button-text text-xs uppercase tracking-widest text-white border-b border-white/60 pb-0.5" data-open-booking data-service="Spa de Uñas">Reservar Spa de Uñas</button>
+</div>
+</div>
+<!-- Foto 4: Interior del salón (sin CTA, solo leyenda) -->
+<div class="tarjeta-flotante tarjeta-galeria rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(112,104,98,0.05)] relative" data-tarjeta-flotante tabindex="0" role="button" aria-expanded="false" aria-label="Ver información del interior del salón">
+<img class="tarjeta-imagen object-cover" alt="Interior del salón con dos estaciones de peinado, espejos dorados y sillones rosa." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWhDWQLhBNbsgF7sdq2aGhUg-C9ORVVdihOx2t7Q4QZS8CJ-H-Q5nll2WPwT6mwzUpgaRYE7haO4DLarrkBPgKoeWEpW3XDTxHLVUz7WqmZonw6DNWLW_MBdR5ac_Kef3dS7tiva03-v_c1xR7ff1DNlkA8hy2E0o3BuMJiUOsyiG3xzyrIF02NQCImq3U_y205sslfY7Dd8ueQc_ds1_ay3xChNHPjizdRLJQJumA0vvs_Pdh7Cp67nQfnTKTk537R1AN1WJDA4fq" loading="lazy" decoding="async"/>
+<span class="pista-toque material-symbols-outlined text-white text-xl drop-shadow" data-icon="touch_app">touch_app</span>
+<button class="zoom-toque bg-on-surface/50 text-white rounded-full w-8 h-8 flex items-center justify-center backdrop-blur-sm" data-open-lightbox aria-label="Ver imagen completa">
+<span class="material-symbols-outlined text-base" data-icon="zoom_in">zoom_in</span>
+</button>
+<div class="panel-info">
+<p class="font-body-md text-sm text-white">Así se ve nuestro espacio por dentro.</p>
+</div>
+</div>
+<!-- Foto 5: Productos (sin CTA, solo leyenda) -->
+<div class="tarjeta-flotante tarjeta-galeria rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(112,104,98,0.05)] relative" data-tarjeta-flotante tabindex="0" role="button" aria-expanded="false" aria-label="Ver información de los productos que usamos">
+<img class="tarjeta-imagen object-cover" alt="Productos premium para el cuidado del cabello sobre una bandeja de piedra beige con eucalipto." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRI_c8EWKTcwLytDM-MI7eBme4ttNffcsAc5s-S468XQv7UA97xY8XFpBMdKAmfIRM_t8I6j0-wqMW2hnPTobF3U_1T8klYG02LtWfBpoAwofz_JJ2Bmw8SOyxhN2Q705rYCB6F7-24qneOsREGSrzq5IGZDiX6IrWGo4arrhavXAnhPqiN-K31wlmthfDYSR0sxZ9_6Ktyer9abYf8pdZLdZLSC296B4t7tAobOlymzPWa7IP6o3tuwE_-eC3o5ASinURhJfZ6O3Q" loading="lazy" decoding="async"/>
+<span class="pista-toque material-symbols-outlined text-white text-xl drop-shadow" data-icon="touch_app">touch_app</span>
+<button class="zoom-toque bg-on-surface/50 text-white rounded-full w-8 h-8 flex items-center justify-center backdrop-blur-sm" data-open-lightbox aria-label="Ver imagen completa">
+<span class="material-symbols-outlined text-base" data-icon="zoom_in">zoom_in</span>
+</button>
+<div class="panel-info">
+<p class="font-body-md text-sm text-white">Productos premium que usamos en cada servicio.</p>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-16">
+<h3 class="font-headline-md text-2xl text-on-surface text-center mb-8">Antes y Después</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-grid-gutter">
+<!-- Comparación 1 -->
+<div class="rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(112,104,98,0.05)]">
+<div class="grid grid-cols-2">
+<div class="relative">
+<img class="object-cover w-full h-48" alt="Antes: cabello con color desgastado y sin brillo." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWhDWQLhBNbsgF7sdq2aGhUg-C9ORVVdihOx2t7Q4QZS8CJ-H-Q5nll2WPwT6mwzUpgaRYE7haO4DLarrkBPgKoeWEpW3XDTxHLVUz7WqmZonw6DNWLW_MBdR5ac_Kef3dS7tiva03-v_c1xR7ff1DNlkA8hy2E0o3BuMJiUOsyiG3xzyrIF02NQCImq3U_y205sslfY7Dd8ueQc_ds1_ay3xChNHPjizdRLJQJumA0vvs_Pdh7Cp67nQfnTKTk537R1AN1WJDA4fq" loading="lazy" decoding="async"/>
+<span class="absolute bottom-2 left-2 bg-on-surface/60 text-white text-[10px] uppercase tracking-widest px-2 py-1 rounded-full backdrop-blur-sm">Antes</span>
+</div>
+<div class="relative">
+<img class="object-cover w-full h-48" alt="Después: balayage terminado con brillo y movimiento." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtGteaTv6oDKMxAfatTlGqXBLYVSez9tu8fD8D1UezxI6xT618Tj2dVCxu6W3JPgd7SmZ8H6PRn2dkICHqblek1iq_WTgji53Cp0S4kWdXDFfG5EJJJWF-W4xi0gzzXBmcIncgv2rgBjGx_ije62CaiTm7cm-nldhVxLZzL0R3P5c5is3cqGxfBLS9aJnuK0_JVCtnYCbku46KQ-ZM3R0l7M7pjs9tv9KwVIttty5tBSvFw0KKD_39-pjwqX0MjmXwK3rZLGmoKdMY" loading="lazy" decoding="async"/>
+<span class="absolute bottom-2 right-2 bg-primary/80 text-white text-[10px] uppercase tracking-widest px-2 py-1 rounded-full backdrop-blur-sm">Después</span>
+</div>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant text-center py-3 px-2">Balayage completo, de raíz oscura a puntas rubias.</p>
+</div>
+<!-- Comparación 2 -->
+<div class="rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(112,104,98,0.05)]">
+<div class="grid grid-cols-2">
+<div class="relative">
+<img class="object-cover w-full h-48" alt="Antes: uñas naturales sin diseño." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAskHwGwWCSoVg5mx1qAlF27ym9euw6sbo09Kcf6nl3RLz-bPn7YOmImFnhzmnYpxq3WraGrP9ExKtNa_Yj0uwj-dBNc4G3Db6tZGbOEf8naTshk0iArKnlkwWWfdaUXsVhYUJlYBzH1u3RmjUAbY0tKytCSPH6LC_Dc4SxFzKmjvlEKJTUi97xaKrZQcbVLPtopW_1BjMPAhtOC_UUPMMt0rLxkp0RYZ0JsFyNV70klkKhVvAk4aBO4vniJLuQe0oZxm7eMjur2me2" loading="lazy" decoding="async"/>
+<span class="absolute bottom-2 left-2 bg-on-surface/60 text-white text-[10px] uppercase tracking-widest px-2 py-1 rounded-full backdrop-blur-sm">Antes</span>
+</div>
+<div class="relative">
+<img class="object-cover w-full h-48" alt="Después: diseño de uñas terminado con acentos dorados." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrZbv7hZTFyepmJI9t-V-vJK7xlw3WNypElabgGqV7EbpWx0HfHNlJ7WsSYXUIN-mU7MdfjoUV-W-yAKYBlzNJLyh8oOsj3pTVHtF56gnxTRbYGTZeDlTzW3AsgF-dTlBzaRmnjn8CwrNjxfXJwD822-xQFIHlBTMca_0xCKc24UU8NHznygFbQUVCg7iAh36kGMREJnwsA1dH5evq47fe2_AvxTPCrM0BPYT2wRYfdAKVS4K00Kaw27TuWa71MPYorZ98LE1KWKIl" loading="lazy" decoding="async"/>
+<span class="absolute bottom-2 right-2 bg-primary/80 text-white text-[10px] uppercase tracking-widest px-2 py-1 rounded-full backdrop-blur-sm">Después</span>
+</div>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant text-center py-3 px-2">Diseño de uñas almendradas hecho a mano.</p>
+</div>
+<!-- Comparación 3 -->
+<div class="rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(112,104,98,0.05)]">
+<div class="grid grid-cols-2">
+<div class="relative">
+<img class="object-cover w-full h-48" alt="Antes: piel apagada sin tratamiento facial." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHDgY8YtUrJeO8FkvNZA2wk4xeaDbMLvygszSUo2A_wTsQrMrK7ix_bZTWyxCPw7i8mjfFg170iBht7t-z3GIl_ay9XBv1cqfEQPoRieQ243XBeQkf28imOSyTxnXyCI9-btGQNF-JC1cE2SoTqy_VhSYhT0HIFDOAYtOtyqS9j0of29kGzULlw09QpuXxKvg7EdOGJ5gZ8yQTzv5Ztl1fbzeFF4i7MzAS0w6yHoWMOCu1apOzbBO7nmRn0D4U35LAFy8_FhP_7_fb" loading="lazy" decoding="async"/>
+<span class="absolute bottom-2 left-2 bg-on-surface/60 text-white text-[10px] uppercase tracking-widest px-2 py-1 rounded-full backdrop-blur-sm">Antes</span>
+</div>
+<div class="relative">
+<img class="object-cover w-full h-48" alt="Después: piel luminosa tras tratamiento facial." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7sel-XTqEuHWuKrMsEnZv-TTWpOxCPvOdXvCxHdInkBi1O0L4O5-YGVA9KuyUnxoJfUUgcT6jwSP0eDLN9rGjBxLzP89OA0YBc0pgyenM_HqmygZGk4Fg510raEKv3nOZYXGzj24GP_llryF4LfwMoXR6L45rsT47nCuT82YMSf6gxQZRd2cGuull-yErbNUCSt8bdZdwjLM3ltd0EEM0RtnTKCeFdnzDf1GqHV5veKznXwISjor6ygAG3ukXOs1h6GoXWHW9B-ea" loading="lazy" decoding="async"/>
+<span class="absolute bottom-2 right-2 bg-primary/80 text-white text-[10px] uppercase tracking-widest px-2 py-1 rounded-full backdrop-blur-sm">Después</span>
+</div>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant text-center py-3 px-2">Piel renovada tras limpieza profunda.</p>
+</div>
+</div>
+</div>
+<div class="text-center mt-12">
+<a class="border border-[#D4AF37] text-on-surface font-button-text text-button-text px-8 py-3 rounded-full hover:bg-primary-container transition-colors duration-300 inline-block" href="https://instagram.com/luminasalon" target="_blank" rel="noopener">
+                Ver más en Instagram
+            </a>
+</div>
+</div>
+</div>
+</div>
+<!-- EQUIPO / ESPECIALISTAS -->
+<section class="py-10 px-container-padding bg-background" id="equipo">
+<div class="max-w-7xl mx-auto text-center mb-16">
+<span class="font-label-caps text-label-caps text-primary tracking-widest uppercase block mb-4">Nuestros Expertos</span>
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-4">Conoce al Equipo</h2>
+<span class="inline-block font-label-caps text-[10px] text-on-surface-variant/70 uppercase tracking-widest border border-surface-container-highest rounded-full px-3 py-1">Perfiles de ejemplo</span>
+</div>
+<div class="stat-3d-grid max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-grid-gutter">
+<!-- Especialista 1 -->
+<div class="stat-3d-card bg-surface rounded-[2rem] overflow-hidden shadow-[0_10px_30px_rgba(112,104,98,0.05)] text-center p-8 flex flex-col items-center" tabindex="0">
+<img class="w-24 h-24 rounded-full object-cover mb-4 border-2 border-primary-container" alt="Retrato de Ana Martínez, especialista en color" src="https://i.pravatar.cc/200?img=47" loading="lazy" decoding="async"/>
+<h3 class="font-headline-md text-xl text-on-surface mb-1">Ana Martínez</h3>
+<span class="font-label-caps text-label-caps text-primary/70 uppercase tracking-widest">Color Master</span>
+<div class="text-[#D4AF37] text-sm my-3" aria-hidden="true">★★★★★</div>
+<button class="text-primary font-button-text text-button-text hover:text-surface-tint uppercase tracking-widest text-xs border-t border-surface-container-highest pt-4 w-full" data-open-booking data-service="Diseño de Cabello">Agendar con Ana</button>
+</div>
+<!-- Especialista 2 -->
+<div class="stat-3d-card bg-surface rounded-[2rem] overflow-hidden shadow-[0_10px_30px_rgba(112,104,98,0.05)] text-center p-8 flex flex-col items-center" tabindex="0">
+<img class="w-24 h-24 rounded-full object-cover mb-4 border-2 border-primary-container" alt="Retrato de Gaby Torres, nail artist" src="https://i.pravatar.cc/200?img=32" loading="lazy" decoding="async"/>
+<h3 class="font-headline-md text-xl text-on-surface mb-1">Gaby Torres</h3>
+<span class="font-label-caps text-label-caps text-primary/70 uppercase tracking-widest">Nail Artist</span>
+<div class="text-[#D4AF37] text-sm my-3" aria-hidden="true">★★★★★</div>
+<button class="text-primary font-button-text text-button-text hover:text-surface-tint uppercase tracking-widest text-xs border-t border-surface-container-highest pt-4 w-full" data-open-booking data-service="Spa de Uñas">Agendar con Gaby</button>
+</div>
+<!-- Especialista 3 -->
+<div class="stat-3d-card bg-surface rounded-[2rem] overflow-hidden shadow-[0_10px_30px_rgba(112,104,98,0.05)] text-center p-8 flex flex-col items-center" tabindex="0">
+<img class="w-24 h-24 rounded-full object-cover mb-4 border-2 border-primary-container" alt="Retrato de Diego Ruiz, facialista certificado" src="https://i.pravatar.cc/200?img=13" loading="lazy" decoding="async"/>
+<h3 class="font-headline-md text-xl text-on-surface mb-1">Diego Ruiz</h3>
+<span class="font-label-caps text-label-caps text-primary/70 uppercase tracking-widest">Facialista Certificado</span>
+<div class="text-[#D4AF37] text-sm my-3" aria-hidden="true">★★★★★</div>
+<button class="text-primary font-button-text text-button-text hover:text-surface-tint uppercase tracking-widest text-xs border-t border-surface-container-highest pt-4 w-full" data-open-booking data-service="Cuidado Facial">Agendar con Diego</button>
+</div>
+</div>
+</section>
+<!-- PRECIOS / PAQUETES -->
+<section class="py-section-gap px-container-padding bg-background relative overflow-hidden">
+<!-- Decorational blur background element -->
+<div class="absolute top-0 right-0 w-96 h-96 bg-primary-container/30 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+<div class="max-w-7xl mx-auto relative z-10">
+<div class="text-center mb-16">
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-4">Experiencias Integrales</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto">Selecciones curadas para brindarte un momento de pausa y renovación completa.</p>
+</div>
+<div class="stat-3d-grid grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-10 items-start">
+<!-- Paquete 1 -->
+<div class="tarjeta-flotante tarjeta-precio bg-surface rounded-3xl pt-10 px-6 pb-8 md:pt-16 md:px-12 md:pb-14 shadow-[0_10px_30px_rgba(112,104,98,0.05)] border border-surface-container-highest" data-tarjeta-flotante tabindex="0" role="button" aria-expanded="false" aria-label="Ver detalles del Paquete Express">
+<h3 class="font-headline-md text-2xl md:text-3xl text-on-surface mb-2">Paquete Express</h3>
+<p class="font-body-md text-sm text-on-surface-variant mb-6">Para un respiro rápido en tu día.</p>
+<div class="mb-4">
+<span class="font-headline-md text-3xl md:text-4xl text-on-surface">$1,200</span>
+<span class="font-body-md text-sm text-on-surface-variant">MXN</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-primary text-base" data-icon="schedule">schedule</span>
+<span>Aprox. 45 minutos</span>
+</div>
+<div class="space-y-3 mb-5 pb-5 border-b border-surface-container-highest">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-sm mt-1" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-sm text-on-surface">Manicura Spa Básica</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-sm mt-1" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-sm text-on-surface">Lavado y Secado Profesional</span>
+</div>
+</div>
+<span class="pista-toque font-label-caps text-label-caps text-primary/70 uppercase tracking-widest flex items-center gap-1 mb-4"><span class="material-symbols-outlined text-sm" data-icon="touch_app">touch_app</span> Toca para ver el detalle completo</span>
+<div class="panel-info">
+<ul class="space-y-4 mb-8 pt-2">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-sm mt-1" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-sm text-on-surface">Manicura Spa Básica</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-sm mt-1" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-sm text-on-surface">Lavado y Secado Profesional</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-sm mt-1" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-sm text-on-surface">Tratamiento Express Hidratante</span>
+</li>
+</ul>
+<button class="w-full py-3 rounded-full border border-primary text-primary font-button-text hover:bg-primary hover:text-white transition-colors duration-300" data-open-booking data-service="Paquete Express ($1,200 MXN)">Reservar Express</button>
+</div>
+</div>
+<!-- Paquete 2 (Destacado) -->
+<div class="tarjeta-flotante tarjeta-precio tarjeta-precio-featured bg-surface rounded-3xl pt-14 px-6 pb-8 md:pt-16 md:px-12 md:pb-14 shadow-xl relative z-10 border border-surface-container-highest" data-tarjeta-flotante tabindex="0" role="button" aria-expanded="false" aria-label="Ver detalles de Renovación Total">
+<div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[oklch(97.5%_0.012_75)] text-[oklch(48%_0.05_70)] border border-[oklch(68%_0.045_75)] px-4 py-1 rounded-full font-label-caps text-xs tracking-widest shadow-md">El Más Popular</div>
+<h3 class="font-headline-md text-2xl md:text-3xl text-[oklch(26%_0.02_75)] mb-2">Renovación Total</h3>
+<p class="font-body-md text-sm text-[oklch(42%_0.03_75)] mb-6">Mantenimiento mensual para tu bienestar.</p>
+<div class="mb-4">
+<span class="font-headline-md text-4xl md:text-5xl text-[oklch(30%_0.02_80)]">$2,800</span>
+<span class="font-body-md text-sm text-[oklch(42%_0.03_75)]">MXN</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-[oklch(42%_0.03_75)] mb-4">
+<span class="material-symbols-outlined text-primary text-base" data-icon="schedule">schedule</span>
+<span>Aprox. 2.5 horas</span>
+</div>
+<div class="space-y-3 mb-5 pb-5 border-b border-[oklch(68%_0.045_75)]">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-sm mt-1" data-icon="star">star</span>
+<span class="font-body-md text-sm text-[oklch(30%_0.02_80)] font-medium">Facial Luminosidad Profunda</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-sm mt-1" data-icon="star">star</span>
+<span class="font-body-md text-sm text-[oklch(30%_0.02_80)] font-medium">Manicura y Pedicura Spa completas</span>
+</div>
+</div>
+<span class="pista-toque font-label-caps text-label-caps text-[oklch(48%_0.05_70)] uppercase tracking-widest flex items-center gap-1 mb-4"><span class="material-symbols-outlined text-sm" data-icon="touch_app">touch_app</span> Toca para ver el detalle completo</span>
+<div class="panel-info">
+<ul class="space-y-4 mb-8 pt-2">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-sm mt-1" data-icon="star">star</span>
+<span class="font-body-md text-sm text-[oklch(30%_0.02_80)] font-medium">Facial Luminosidad Profunda</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-sm mt-1" data-icon="star">star</span>
+<span class="font-body-md text-sm text-[oklch(30%_0.02_80)] font-medium">Manicura y Pedicura Spa completas</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-sm mt-1" data-icon="star">star</span>
+<span class="font-body-md text-sm text-[oklch(30%_0.02_80)] font-medium">Corte o Diseño de puntas</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-sm mt-1" data-icon="star">star</span>
+<span class="font-body-md text-sm text-[oklch(30%_0.02_80)] font-medium">Bebida de cortesía (Mimosa o Té)</span>
+</li>
+</ul>
+<button class="w-full py-4 rounded-full bg-primary text-white font-button-text shadow-lg hover:shadow-xl hover:bg-surface-tint transition-all duration-300" data-open-booking data-service="Renovación Total ($2,800 MXN)">Reservar Renovación</button>
+</div>
+</div>
+<!-- Paquete 3 -->
+<div class="tarjeta-flotante tarjeta-precio bg-surface rounded-3xl pt-10 px-6 pb-8 md:pt-16 md:px-12 md:pb-14 shadow-[0_10px_30px_rgba(112,104,98,0.05)] border border-surface-container-highest" data-tarjeta-flotante tabindex="0" role="button" aria-expanded="false" aria-label="Ver detalles del Especial Novias">
+<h3 class="font-headline-md text-2xl md:text-3xl text-on-surface mb-2">Especial Novias</h3>
+<p class="font-body-md text-sm text-on-surface-variant mb-6">Preparación meticulosa para tu gran día.</p>
+<div class="mb-4">
+<span class="font-headline-md text-3xl md:text-4xl text-on-surface">$5,500</span>
+<span class="font-body-md text-sm text-on-surface-variant">MXN</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-primary text-base" data-icon="schedule">schedule</span>
+<span>Prueba + día del evento</span>
+</div>
+<div class="space-y-3 mb-5 pb-5 border-b border-surface-container-highest">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-sm mt-1" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-sm text-on-surface">Prueba de Peinado y Maquillaje</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-sm mt-1" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-sm text-on-surface">Peinado y Maquillaje HD día del evento</span>
+</div>
+</div>
+<span class="pista-toque font-label-caps text-label-caps text-primary/70 uppercase tracking-widest flex items-center gap-1 mb-4"><span class="material-symbols-outlined text-sm" data-icon="touch_app">touch_app</span> Toca para ver el detalle completo</span>
+<div class="panel-info">
+<ul class="space-y-4 mb-8 pt-2">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-sm mt-1" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-sm text-on-surface">Prueba de Peinado y Maquillaje</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-sm mt-1" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-sm text-on-surface">Peinado y Maquillaje HD día del evento</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-sm mt-1" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-sm text-on-surface">Preparación de piel Express</span>
+</li>
+</ul>
+<button class="w-full py-3 rounded-full border border-primary text-primary font-button-text hover:bg-primary hover:text-white transition-colors duration-300" data-open-booking data-service="Especial Novias ($5,500 MXN)">Consultar Disponibilidad</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TESTIMONIOS -->
+<!-- Placeholder de ejemplo, igual que el resto de datos de contacto del sitio.
+     Antes de publicar, sustituir por 3 reseñas reales (o tomarlas directo de
+     Google/Instagram con permiso de las clientas). -->
+<section class="py-section-gap px-container-padding bg-surface-bright" id="testimonios">
+<div class="max-w-7xl mx-auto text-center mb-12">
+<span class="inline-block font-label-caps text-[10px] text-on-surface-variant/70 uppercase tracking-widest border border-surface-container-highest rounded-full px-3 py-1 mb-4">Testimonios de ejemplo</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Lo que dicen nuestras clientas</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto">Así se presentan las reseñas reales de tus clientas dentro del diseño del sitio.</p>
+</div>
+<div class="stat-3d-grid max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="stat-3d-card bg-surface rounded-2xl p-8 shadow-[0_10px_30px_rgba(112,104,98,0.05)] flex flex-col gap-4" tabindex="0">
+<div class="flex gap-1 text-tertiary-fixed-dim" aria-hidden="true">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1" data-icon="star">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1" data-icon="star">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1" data-icon="star">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1" data-icon="star">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1" data-icon="star">star</span>
+</div>
+<p class="font-body-md text-on-surface-variant leading-relaxed">"Entré por el balayage y salí queriendo agendar cada servicio del salón. La atención se siente personal, no de línea de producción."</p>
+<p class="font-button-text text-sm text-on-surface mt-auto">— Cliente de Diseño de Cabello</p>
+</div>
+<div class="stat-3d-card bg-surface rounded-2xl p-8 shadow-[0_10px_30px_rgba(112,104,98,0.05)] flex flex-col gap-4" tabindex="0">
+<div class="flex gap-1 text-tertiary-fixed-dim" aria-hidden="true">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1" data-icon="star">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1" data-icon="star">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1" data-icon="star">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1" data-icon="star">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1" data-icon="star">star</span>
+</div>
+<p class="font-body-md text-on-surface-variant leading-relaxed">"Agendar por WhatsApp fue súper fácil y llegaron puntuales con todo listo. El paquete de Renovación Total vale cada peso."</p>
+<p class="font-button-text text-sm text-on-surface mt-auto">— Cliente de Renovación Total</p>
+</div>
+<div class="stat-3d-card bg-surface rounded-2xl p-8 shadow-[0_10px_30px_rgba(112,104,98,0.05)] flex flex-col gap-4" tabindex="0">
+<div class="flex gap-1 text-tertiary-fixed-dim" aria-hidden="true">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1" data-icon="star">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1" data-icon="star">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1" data-icon="star">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1" data-icon="star">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1" data-icon="star">star</span>
+</div>
+<p class="font-body-md text-on-surface-variant leading-relaxed">"Fui para mi maquillaje de novia y el equipo manejó todo con muchísimo cuidado. Me sentí escuchada desde la prueba hasta el día del evento."</p>
+<p class="font-button-text text-sm text-on-surface mt-auto">— Cliente de Especial Novias</p>
+</div>
+</div>
+</section>
+<!-- Modal de Preguntas Frecuentes -->
+<div id="faq-modal" class="fixed inset-0 z-[65] bg-on-surface/80 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200 flex items-center justify-center px-4 py-8">
+<div class="bg-surface w-full max-w-3xl rounded-3xl p-6 md:p-10 transform scale-95 opacity-0 transition-all duration-200 shadow-2xl relative max-h-[90vh] overflow-y-auto" id="faq-modal-content">
+<button id="close-faq-modal" class="absolute top-3 right-3 p-2.5 text-on-surface hover:text-primary transition-colors z-10" aria-label="Cerrar">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div id="faq">
+<div class="max-w-3xl mx-auto">
+<div class="text-center mb-12">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Preguntas Frecuentes</h2>
+</div>
+<div class="space-y-4">
+<!-- FAQ Item 1 -->
+<div class="bg-surface rounded-2xl p-6 shadow-sm">
+<button class="faq-toggle flex justify-between items-center w-full text-left" aria-expanded="false" aria-controls="faq-answer-1">
+<h4 class="font-headline-md text-lg text-on-surface">¿Cómo puedo agendar una cita?</h4>
+<span class="material-symbols-outlined text-primary faq-icon" data-icon="expand_more">expand_more</span>
+</button>
+<div class="mt-4 pt-4 border-t border-surface-container faq-respuesta faq-cerrada" id="faq-answer-1">
+<p class="font-body-md text-sm text-on-surface-variant">La forma más rápida y directa es a través de nuestro botón de WhatsApp o del botón "Agendar cita" en el sitio. Nuestro equipo de recepción te atenderá de inmediato para encontrar el horario que mejor se adapte a ti.</p>
+</div>
+</div>
+<!-- FAQ Item 2 -->
+<div class="bg-surface rounded-2xl p-6 shadow-sm">
+<button class="faq-toggle flex justify-between items-center w-full text-left" aria-expanded="true" aria-controls="faq-answer-2">
+<h4 class="font-headline-md text-lg text-on-surface">¿Qué métodos de pago aceptan?</h4>
+<span class="material-symbols-outlined text-primary faq-icon" data-icon="expand_less">expand_less</span>
+</button>
+<div class="mt-4 pt-4 border-t border-surface-container faq-respuesta" id="faq-answer-2">
+<p class="font-body-md text-sm text-on-surface-variant">Aceptamos efectivo, transferencias bancarias y todas las tarjetas de crédito y débito principales (Visa, MasterCard, American Express).</p>
+</div>
+</div>
+<!-- FAQ Item 3 -->
+<div class="bg-surface rounded-2xl p-6 shadow-sm">
+<button class="faq-toggle flex justify-between items-center w-full text-left" aria-expanded="false" aria-controls="faq-answer-3">
+<h4 class="font-headline-md text-lg text-on-surface">¿Tienen política de cancelación?</h4>
+<span class="material-symbols-outlined text-primary faq-icon" data-icon="expand_more">expand_more</span>
+</button>
+<div class="mt-4 pt-4 border-t border-surface-container faq-respuesta faq-cerrada" id="faq-answer-3">
+<p class="font-body-md text-sm text-on-surface-variant">Sí, agradecemos que cualquier cancelación o reprogramación se realice con al menos 24 horas de anticipación para poder ofrecer el espacio a otra persona que lo necesite.</p>
+</div>
+</div>
+<!-- FAQ Item 4 -->
+<div class="bg-surface rounded-2xl p-6 shadow-sm">
+<button class="faq-toggle flex justify-between items-center w-full text-left" aria-expanded="false" aria-controls="faq-answer-4">
+<h4 class="font-headline-md text-lg text-on-surface">¿Aceptan clientes sin cita previa?</h4>
+<span class="material-symbols-outlined text-primary faq-icon" data-icon="expand_more">expand_more</span>
+</button>
+<div class="mt-4 pt-4 border-t border-surface-container faq-respuesta faq-cerrada" id="faq-answer-4">
+<p class="font-body-md text-sm text-on-surface-variant">Recomendamos siempre agendar con anticipación para garantizar tu horario preferido, aunque hacemos lo posible por atender visitas sin cita según disponibilidad.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- UBICACIÓN & CONTACTO -->
+<section class="py-section-gap px-container-padding bg-background" id="contacto">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-grid-gutter items-center bg-surface rounded-3xl overflow-hidden shadow-[0_10px_30px_rgba(112,104,98,0.05)]">
+<div class="h-[400px] md:h-full w-full bg-surface-container-highest">
+<!-- Mapa interactivo. El query en el src usa la dirección de arriba; cuando el
+     salón tenga su ficha de Google Business, lo ideal es reemplazar esta URL
+     por el "Compartir > Insertar un mapa" de esa ficha para que aparezcan
+     reseñas y el pin exacto. -->
+<iframe class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="https://www.google.com/maps?q=Av.+Presidente+Masaryk+123,+Polanco,+Ciudad+de+M%C3%A9xico,+CDMX+11560&output=embed" title="Ubicación de Lumina Salon Boutique en Polanco, Ciudad de México"></iframe>
+</div>
+<div class="p-8 md:p-12 flex flex-col gap-8">
+<div>
+<span class="font-label-caps text-label-caps text-primary tracking-widest uppercase block mb-4">Encuéntranos</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Visítanos</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Tu oasis de tranquilidad en medio de la ciudad.</p>
+</div>
+<div>
+<div class="flex items-start gap-4 py-5">
+<div class="w-11 h-11 rounded-full bg-primary-container/40 flex items-center justify-center text-primary flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+</div>
+<div>
+<h4 class="font-button-text text-sm uppercase tracking-widest text-on-surface mb-1">Dirección</h4>
+<p class="font-body-md text-on-surface-variant">Av. Presidente Masaryk 123, Polanco<br/>Ciudad de México, CDMX 11560</p>
+</div>
+</div>
+<div class="flex items-start gap-4 py-5 border-t border-surface-container-highest">
+<div class="w-11 h-11 rounded-full bg-primary-container/40 flex items-center justify-center text-primary flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined" data-icon="phone_iphone">phone_iphone</span>
+</div>
+<div>
+<h4 class="font-button-text text-sm uppercase tracking-widest text-on-surface mb-1">Contacto</h4>
+<p class="font-body-md text-on-surface-variant"><a href="tel:+525512345678" class="hover:text-primary">+52 55 1234 5678</a></p>
+<p class="font-body-md text-on-surface-variant text-sm mt-1"><a href="mailto:hola@luminasalon.mx" class="hover:text-primary">hola@luminasalon.mx</a></p>
+</div>
+</div>
+<div class="flex items-start gap-4 py-5 border-t border-surface-container-highest">
+<div class="w-11 h-11 rounded-full bg-primary-container/40 flex items-center justify-center text-primary flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+</div>
+<div>
+<h4 class="font-button-text text-sm uppercase tracking-widest text-on-surface mb-1">Horarios</h4>
+<p class="font-body-md text-on-surface-variant">Lunes a Sábado: 9:00 AM - 8:00 PM<br/>Domingo: Cerrado</p>
+</div>
+</div>
+</div>
+<div class="pt-2">
+<a href="https://www.google.com/maps/dir/?api=1&destination=Av.+Presidente+Masaryk+123%2C+Polanco%2C+Ciudad+de+M%C3%A9xico%2C+CDMX+11560" target="_blank" rel="noopener" class="btn-brillo inline-flex text-center border-2 border-primary text-primary hover:bg-primary hover:text-white font-button-text text-button-text px-8 py-3.5 rounded-full transition-all duration-300 items-center justify-center gap-2">
+                Cómo llegar
+                <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- PROMOCIONES DEL MES -->
+<!-- Las fechas de vencimiento (data-fecha-limite) y el texto de cada
+     promoción son de ejemplo: edítalos cada mes con las promociones
+     reales del salón. El conteo regresivo se calcula solo con JS más
+     abajo (buscar "Promociones del Mes: cuenta regresiva"). -->
+<section class="py-section-gap px-container-padding bg-surface-bright relative overflow-hidden" id="promociones">
+<div class="max-w-7xl mx-auto relative z-10">
+<div class="text-center mb-16">
+<span class="font-label-caps text-label-caps text-primary tracking-widest uppercase block mb-4">No te lo pierdas</span>
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">Promociones del Mes</h2>
+</div>
+<div class="stat-3d-grid grid grid-cols-1 md:grid-cols-3 gap-grid-gutter">
+
+<!-- Promo 1 -->
+<div class="stat-3d-card rounded-2xl overflow-hidden shadow-[0_10px_30px_rgba(112,104,98,0.12)] bg-surface flex flex-col border border-surface-container-highest" tabindex="0">
+<div class="px-6 py-5" style="background:#6f5957;">
+<span class="font-label-caps text-label-caps text-white/80 uppercase tracking-widest">Oferta Limitada</span>
+<h3 class="font-headline-md text-2xl text-white mt-1">2x1 en Faciales</h3>
+</div>
+<div class="p-6 flex flex-col gap-5 flex-grow">
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">Aprovecha este mes de renovación. Trae a una amiga y ambas reciben un tratamiento facial completo.</p>
+<div class="flex items-center gap-2 font-button-text text-sm" style="color:#6f5957;" data-promo-cuenta-regresiva data-fecha-limite="2026-08-31T23:59:59">
+<span class="material-symbols-outlined text-base" data-icon="timer">timer</span>
+<span>Expira en: <span class="promo-cuenta-regresiva-texto">calculando…</span></span>
+</div>
+<button class="mt-1 py-3 rounded-full border-2 border-[#6f5957] text-[#6f5957] font-button-text text-button-text transition-colors duration-300 hover:bg-[#6f5957] hover:text-white" data-open-promo="facial">Ver Detalles</button>
+</div>
+</div>
+
+<!-- Promo 2 -->
+<div class="stat-3d-card rounded-2xl overflow-hidden shadow-[0_10px_30px_rgba(112,104,98,0.12)] bg-surface flex flex-col border border-surface-container-highest" tabindex="0">
+<div class="px-6 py-5" style="background:#D4AF37;">
+<span class="font-label-caps text-label-caps text-[#3d2c00]/80 uppercase tracking-widest">Programa de Referidos</span>
+<h3 class="font-headline-md text-2xl text-[#3d2c00] mt-1">Trae una Amiga</h3>
+</div>
+<div class="p-6 flex flex-col gap-5 flex-grow">
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">Invita a una amiga que no nos conozca y ambas reciben 15% de descuento en su siguiente servicio.</p>
+<div class="flex items-center gap-2 font-button-text text-sm" style="color:#8a6d00;" data-promo-cuenta-regresiva data-fecha-limite="2026-09-30T23:59:59">
+<span class="material-symbols-outlined text-base" data-icon="timer">timer</span>
+<span>Expira en: <span class="promo-cuenta-regresiva-texto">calculando…</span></span>
+</div>
+<button class="mt-1 py-3 rounded-full border-2 border-[#D4AF37] text-[#8a6d00] font-button-text text-button-text transition-colors duration-300 hover:bg-[#D4AF37] hover:text-[#3d2c00]" data-open-promo="referidos">Ver Detalles</button>
+</div>
+</div>
+
+<!-- Promo 3 -->
+<div class="stat-3d-card rounded-2xl overflow-hidden shadow-[0_10px_30px_rgba(112,104,98,0.12)] bg-surface flex flex-col border border-surface-container-highest" tabindex="0">
+<div class="px-6 py-5" style="background:#615b71;">
+<span class="font-label-caps text-label-caps text-white/80 uppercase tracking-widest">Todo el Mes</span>
+<h3 class="font-headline-md text-2xl text-white mt-1">Cumpleañera del Mes</h3>
+</div>
+<div class="p-6 flex flex-col gap-5 flex-grow">
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">¿Cumples años este mes? Muestra tu identificación y recibe 20% de descuento en el servicio que elijas.</p>
+<div class="flex items-center gap-2 font-button-text text-sm" style="color:#615b71;">
+<span class="material-symbols-outlined text-base" data-icon="cake">cake</span>
+<span>Vigente todo <span class="promo-mes-actual">este mes</span></span>
+</div>
+<button class="mt-1 py-3 rounded-full border-2 border-[#615b71] text-[#615b71] font-button-text text-button-text transition-colors duration-300 hover:bg-[#615b71] hover:text-white" data-open-promo="cumple">Ver Detalles</button>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+<!-- Footer Component Injection -->
+<footer class="w-full py-section-gap px-grid-gutter bg-surface-container dark:bg-surface-container-highest">
+<div class="grid grid-cols-1 md:grid-cols-5 gap-grid-gutter max-w-7xl mx-auto">
+<div class="col-span-1 md:col-span-2 flex flex-col gap-4">
+<span class="font-headline-md text-headline-md text-primary">LUMINA SALON</span>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant max-w-sm">Tu santuario de belleza y cuidado personal en la Ciudad de México. Hospitalidad boutique, resultados excepcionales.</p>
+<!-- Badge de confianza + link a reseñas -->
+<div class="flex flex-col gap-3 mt-2">
+<div class="inline-flex items-center gap-2 bg-surface-container-lowest border border-surface-container-high rounded-full px-4 py-2 w-fit">
+<span class="text-[#D4AF37] text-sm tracking-tight" aria-hidden="true">★★★★★</span>
+<span class="font-body-md text-sm text-on-surface-variant">4.6 · 247 reseñas <span class="text-on-surface-variant/50">(ejemplo)</span></span>
+</div>
+<a class="font-body-md text-body-md text-primary underline w-fit hover:opacity-80 transition-opacity" href="https://search.google.com/local/writereview?placeid=REEMPLAZAR_CON_PLACE_ID" target="_blank" rel="noopener">Déjanos tu reseña en Google →</a>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface">Enlaces</h4>
+<nav class="flex flex-col gap-2">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary underline transition-all opacity-80 hover:opacity-100" href="#servicios">Servicios</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary underline transition-all opacity-80 hover:opacity-100" href="servicios.html">Catálogo completo</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary underline transition-all opacity-80 hover:opacity-100" href="#promociones">Promociones</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary underline transition-all opacity-80 hover:opacity-100" href="#contacto">Ubicación</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary underline transition-all opacity-80 hover:opacity-100" href="privacidad.html">Privacidad</a>
+</nav>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface">Social</h4>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="https://instagram.com/luminasalon" target="_blank" rel="noopener" aria-label="Instagram de Lumina Salon">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="https://facebook.com/luminasalon" target="_blank" rel="noopener" aria-label="Facebook de Lumina Salon">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.5-3h-3V8.5c0-.9.25-1.5 1.6-1.5H16.5V4.3C16.2 4.25 15.2 4.17 14 4.17c-2.5 0-4.2 1.53-4.2 4.33V10.5H7.3v3H9.8V21h3.7z"/></svg>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="https://tiktok.com/@luminasalon" target="_blank" rel="noopener" aria-label="TikTok de Lumina Salon">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 3c.3 2 1.7 3.6 3.7 3.9v2.7c-1.4 0-2.7-.4-3.7-1.2v6.4c0 3.1-2.5 5.2-5.3 5.2-2.9 0-5.3-2.3-5.3-5.2 0-3 2.6-5.3 5.6-5.1v2.8c-1.4-.2-2.8.9-2.8 2.3 0 1.3 1.1 2.4 2.5 2.4 1.5 0 2.7-1.2 2.7-2.7V3h2.6z"/></svg>
+</a>
+</div>
+<!-- Métodos de pago -->
+<div class="flex flex-col gap-2 mt-2">
+<h4 class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface text-xs">Aceptamos</h4>
+<div class="flex flex-wrap gap-2">
+<span class="font-body-md text-xs text-on-surface-variant bg-surface-container-lowest border border-surface-container-high rounded-md px-2.5 py-1">💵 Efectivo</span>
+<span class="font-body-md text-xs text-on-surface-variant bg-surface-container-lowest border border-surface-container-high rounded-md px-2.5 py-1">💳 Tarjeta</span>
+<span class="font-body-md text-xs text-on-surface-variant bg-surface-container-lowest border border-surface-container-high rounded-md px-2.5 py-1">📲 Transferencia</span>
+</div>
+</div>
+</div>
+<!-- Newsletter -->
+<div class="flex flex-col gap-4">
+<h4 class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface">Newsletter</h4>
+<p class="font-body-md text-sm text-on-surface-variant">Suscríbete para recibir ofertas y tips de belleza.</p>
+<form id="newsletter-form" class="flex items-stretch rounded-full border border-surface-container-high bg-surface-container-lowest overflow-hidden focus-within:border-primary transition-colors" novalidate>
+<label class="sr-only" for="newsletter-email">Tu correo electrónico</label>
+<input class="flex-1 min-w-0 bg-transparent px-4 py-3 font-body-md text-base sm:text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none" id="newsletter-email" name="email" placeholder="Tu email" required="" type="email"/>
+<button aria-label="Suscribirme al newsletter" class="shrink-0 w-12 flex items-center justify-center bg-primary text-white hover:opacity-90 transition-opacity" type="submit">
+<span aria-hidden="true" class="material-symbols-outlined text-xl" data-icon="east">east</span>
+</button>
+</form>
+<p class="font-body-md text-sm text-primary hidden" id="newsletter-mensaje" role="status"></p>
+</div>
+</div>
+<!-- Marcas / productos que usan -->
+<div class="max-w-7xl mx-auto mt-10 pt-8 border-t border-surface-container-high flex flex-wrap items-center gap-6">
+<span class="font-body-md text-xs text-on-surface-variant/60 uppercase tracking-widest">Productos que usamos</span>
+<span class="font-body-md text-sm text-on-surface-variant font-semibold">Redken</span>
+<span class="font-body-md text-sm text-on-surface-variant font-semibold">L'Oréal Pro</span>
+<span class="font-body-md text-sm text-on-surface-variant font-semibold">Olaplex</span>
+</div>
+<div class="max-w-7xl mx-auto mt-8 pt-8 border-t border-surface-container-high flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-3 text-center">
+<p class="font-body-md text-body-md text-on-surface-variant/60">© 2026 Lumina Salon Boutique. Ciudad de México.</p>
+<nav class="flex items-center gap-4">
+<a class="font-body-md text-sm text-on-surface-variant/60 hover:text-primary underline transition-colors" href="privacidad.html">Aviso de Privacidad</a>
+<a class="font-body-md text-sm text-on-surface-variant/60 hover:text-primary underline transition-colors" href="terminos.html">Términos de Servicio</a>
+</nav>
+</div>
+<!-- Nota de demo: visible pero discreta. Quítala en cuanto este diseño se
+     personalice y publique para un cliente real. -->
+<div class="max-w-7xl mx-auto mt-6 pt-6 border-t border-surface-container-high/60 text-center">
+<p class="font-body-md text-xs text-on-surface-variant/50">Sitio de demostración — contenido, precios e imágenes utilizados como ejemplo con fines ilustrativos.</p>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<!-- Booking Modal -->
+<div id="booking-modal" class="fixed inset-0 z-[60] bg-on-surface/80 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200 flex items-center justify-center px-4">
+    <div class="bg-surface w-full max-w-lg md:max-w-4xl lg:max-w-5xl rounded-3xl p-6 md:p-10 transform scale-95 opacity-0 transition-all duration-200 shadow-2xl relative max-h-[90vh] overflow-y-auto" id="booking-modal-content">
+        <button id="close-modal" class="absolute top-3 right-3 p-2.5 text-on-surface-variant hover:text-primary transition-colors z-10" aria-label="Cerrar">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+
+        <!-- Booking Flow -->
+        <div id="booking-flow">
+            <h3 class="font-headline-md text-xl md:text-2xl text-on-surface mb-2">Agendar Cita</h3>
+            <p class="font-body-md text-sm md:text-base text-on-surface-variant mb-6 md:max-w-xl">Completa tus datos y elige el día y hora que prefieras para tu cita. En un solo paso, tu solicitud queda lista para que nuestro equipo la reciba y te confirme.</p>
+
+            <div class="md:grid md:grid-cols-2 md:gap-10 md:items-start">
+                <!-- Paso 1 (en celular): datos de contacto. En escritorio siempre visible. -->
+                <div class="paso-reserva paso-activo space-y-4 mb-6 md:mb-0" id="pasoDatos">
+                    <div>
+                        <label for="input-nombre" class="block text-xs uppercase tracking-widest text-on-surface-variant mb-1">Nombre*</label>
+                        <input type="text" id="input-nombre" class="campo-reserva" placeholder="Tu nombre completo" required>
+                    </div>
+                    <div>
+                        <label for="input-telefono" class="block text-xs uppercase tracking-widest text-on-surface-variant mb-1">Teléfono*</label>
+                        <div class="campo-telefono-grupo">
+                            <button type="button" class="selector-pais" id="selectorPais" aria-haspopup="listbox" aria-expanded="false">
+                                <span class="bandera" id="paisBandera">🇲🇽</span>
+                                <span id="paisCodigo">+52</span>
+                                <span class="material-symbols-outlined caret" data-icon="expand_more">expand_more</span>
+                            </button>
+                            <input type="tel" id="input-telefono" class="campo-reserva input-telefono-numero" placeholder="55 1234 5678" inputmode="numeric" maxlength="10" required>
+                            <div class="selector-pais-lista" id="selectorPaisLista" role="listbox"></div>
+                        </div>
+                        <div class="campo-error" id="errorTelefono">
+                            <span class="material-symbols-outlined" style="font-size:14px;" data-icon="error">error</span>
+                            <span>Ingresa un número de 10 dígitos real (no puede ser una secuencia como 1234567890).</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-correo" class="block text-xs uppercase tracking-widest text-on-surface-variant mb-1">Correo electrónico*</label>
+                        <input type="email" id="input-correo" class="campo-reserva" placeholder="tucorreo@ejemplo.com" required>
+                        <div class="campo-error" id="errorCorreo">
+                            <span class="material-symbols-outlined" style="font-size:14px;" data-icon="error">error</span>
+                            <span>Ingresa un correo electrónico válido para continuar.</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-servicio" class="block text-xs uppercase tracking-widest text-on-surface-variant mb-1">Servicio de interés</label>
+                        <select id="input-servicio" class="campo-reserva">
+                            <option>Diseño de Cabello</option>
+                            <option>Spa de Uñas</option>
+                            <option>Cuidado Facial</option>
+                            <option>Paquete Express ($1,200 MXN)</option>
+                            <option>Renovación Total ($2,800 MXN)</option>
+                            <option>Especial Novias ($5,500 MXN)</option>
+                            <option>Promoción: 2x1 en Faciales (Cuidado Facial)</option>
+                            <option>Promoción: Trae una Amiga (15% de descuento)</option>
+                            <option>Promoción: Cumpleañera del Mes (20% de descuento)</option>
+                            <option>No estoy segura / Quiero más información</option>
+                        </select>
+                    </div>
+                    <button type="button" class="cal-boton-confirmar md:hidden" id="btnSiguientePaso" disabled>Siguiente</button>
+                </div>
+
+                <!-- Paso 2 (en celular): calendario y horarios. En escritorio siempre visible,
+                     al lado de los datos. -->
+                <div class="paso-reserva cal-contenedor" id="pasoCalendarioHorarios">
+                    <button type="button" class="paso-atras md:hidden" id="btnAtrasDatos">‹ Atrás</button>
+                    <div class="calendario" id="calendarioEl">
+                        <div class="cal-header">
+                            <button id="mesAnterior" aria-label="Mes anterior" type="button">‹</button>
+                            <div class="cal-mes" id="calMesLabel"></div>
+                            <button id="mesSiguiente" aria-label="Mes siguiente" type="button">›</button>
+                        </div>
+                        <div class="cal-dias-semana">
+                            <span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span>
+                        </div>
+                        <div class="cal-grid" id="calGrid"></div>
+                    </div>
+
+                    <div class="horarios-wrap" id="horariosWrap">
+                        <button type="button" class="paso-atras" id="btnCambiarFecha">‹ Cambiar fecha</button>
+                        <div class="horarios-titulo" id="horariosTitulo"></div>
+                        <div class="horarios-lista" id="horariosLista"></div>
+                        <button class="cal-boton-confirmar flex justify-center items-center gap-2" id="btnConfirmar" disabled type="button">
+                            <span id="btn-text">Continuar con la reservación</span>
+                            <span class="material-symbols-outlined hidden animate-spin" id="btn-spinner">progress_activity</span>
+                        </button>
+                        <div class="cal-aviso" id="aviso"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Flow -->
+        <div id="success-flow" class="hidden flex-col items-center justify-center text-center py-8">
+            <div class="w-20 h-20 bg-primary-container text-primary rounded-full flex items-center justify-center mb-6 mx-auto">
+                <span class="material-symbols-outlined text-4xl">check_circle</span>
+            </div>
+            <h3 class="font-headline-md text-2xl text-on-surface mb-4">¡Reservado!</h3>
+            <p class="font-body-md text-on-surface-variant mb-2">Tu solicitud de cita quedó registrada para el:</p>
+            <p class="font-headline-md text-primary text-xl mb-8" id="success-date"></p>
+            <p class="font-body-md text-sm text-on-surface-variant mb-8">Para que nuestro equipo la confirme, mándanos los detalles por WhatsApp.</p>
+            <button id="btn-ir-whatsapp" class="btn-brillo w-full py-4 rounded-full bg-[#25D366] hover:brightness-110 text-white font-button-text shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2 mb-3" type="button">
+                <svg aria-hidden="true" fill="currentColor" height="18" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.347-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.876 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"></path></svg>
+                Ir a WhatsApp
+            </button>
+            <button id="btn-done" class="w-full py-4 rounded-full border border-primary text-primary font-button-text hover:bg-primary hover:text-white transition-colors duration-300" type="button">
+                Entendido
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Promo Detail Modal: se llena dinámicamente con JS a partir del
+     objeto PROMOCIONES (buscar "Promociones del Mes: modal de detalle"
+     en el <script> de más abajo). -->
+<div id="promo-modal" class="fixed inset-0 z-[65] bg-on-surface/80 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200 flex items-center justify-center px-4">
+    <div class="bg-surface w-full max-w-lg rounded-3xl transform scale-95 opacity-0 transition-all duration-200 shadow-2xl relative max-h-[90vh] overflow-y-auto" id="promo-modal-content">
+        <button id="close-promo-modal" class="absolute top-3 right-3 p-2.5 text-white/90 hover:text-white transition-colors z-10" aria-label="Cerrar">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+        <div class="px-8 py-8" id="promo-modal-banda">
+            <span class="font-label-caps text-label-caps text-white/80 uppercase tracking-widest" id="promo-modal-etiqueta"></span>
+            <h3 class="font-headline-md text-2xl md:text-3xl text-white mt-1" id="promo-modal-titulo"></h3>
+        </div>
+        <div class="p-8">
+            <p class="font-body-md text-base text-on-surface-variant mb-4" id="promo-modal-descripcion"></p>
+            <div class="flex items-center gap-2 font-button-text text-sm mb-6" id="promo-modal-vigencia-wrap">
+                <span class="material-symbols-outlined text-base" data-icon="event_available">event_available</span>
+                <span id="promo-modal-vigencia"></span>
+            </div>
+            <h4 class="font-button-text text-xs uppercase tracking-widest text-on-surface mb-3">Términos y condiciones</h4>
+            <ul class="space-y-2 mb-8" id="promo-modal-terminos"></ul>
+            <button class="btn-brillo w-full py-4 rounded-full bg-primary hover:bg-surface-tint text-white font-button-text shadow-lg hover:shadow-xl transition-all duration-300" id="promo-modal-reservar" data-open-booking>Reservar esta promoción</button>
+        </div>
+    </div>
+</div>
+
+<!-- Lightbox Modal -->
+<div id="lightbox-modal" class="fixed inset-0 z-[70] bg-on-surface/95 opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4">
+    <button id="close-lightbox" class="absolute top-3 right-3 p-2.5 text-white hover:text-primary transition-colors z-[71]" aria-label="Cerrar imagen">
+        <span class="material-symbols-outlined text-3xl">close</span>
+    </button>
+    <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[90vh] rounded-lg shadow-2xl transform scale-95 opacity-0 transition-all duration-300 object-contain">
+<div style="box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 96px; height: 96px; background-color: #b6b0a7; border-radius: 50%; position: absolute; left: 414px; top: 590px;"></div>
+</div>
+
+<!-- GSAP Animations & App Logic -->
+<script>
+    /* =========================================================
+       CONFIGURACIÓN DEL NEGOCIO — edita esto con los datos reales
+       antes de publicar el sitio de forma definitiva.
+       ========================================================= */
+    const WHATSAPP_NUMBER = "525512345678"; // código de país + número, sin "+" ni espacios
+
+    /* Correo de confirmación (EmailJS) — https://www.emailjs.com
+       1. Crea una cuenta gratis en EmailJS y conecta tu correo (Gmail, etc.)
+          como "Email Service".
+       2. Crea un "Email Template" con un mensaje de agradecimiento y las
+          instrucciones que quieras (ej. "llega 10 min antes", "puedes
+          cancelar con 24h de anticipación"). Usa estas variables dentro
+          del template, EmailJS las llena automáticamente:
+          {{nombre}} {{correo}} {{telefono}} {{servicio}} {{fecha}} {{hora}}
+          En el template, el campo "To email" debe ser {{correo}}.
+       3. Copia aquí abajo tu Public Key, Service ID y Template ID (los
+          tres los encuentras en tu cuenta de EmailJS, en "Account" y en
+          cada Service/Template que crees). No hace falta tocar nada más
+          del código. Mientras EMAILJS_PUBLIC_KEY esté vacío, el sitio
+          funciona normal pero no se envía ningún correo. */
+    const EMAILJS_PUBLIC_KEY = "";
+    const EMAILJS_SERVICE_ID = "";
+    const EMAILJS_TEMPLATE_ID = "";
+    function enviarCorreoConfirmacion(datos, intentos){
+        intentos = intentos || 0;
+        // El SDK de EmailJS carga con "defer", así que puede tardar un
+        // instante en estar listo; para cuando la clienta llega a confirmar
+        // su cita ya debería estar disponible, pero por si acaso reintenta
+        // unas cuantas veces antes de rendirse en silencio (ej. si el CDN
+        // no cargó por bloqueadores de anuncios o falta de conexión).
+        if (!EMAILJS_PUBLIC_KEY) return;
+        if (typeof emailjs === 'undefined') {
+            if (intentos >= 6) return;
+            setTimeout(() => enviarCorreoConfirmacion(datos, intentos + 1), 500);
+            return;
+        }
+        emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, datos, { publicKey: EMAILJS_PUBLIC_KEY })
+            .catch(err => console.error('No se pudo enviar el correo de confirmación:', err));
+    }
+
+    // Horarios que ofrece el negocio cada día (formato 24h)
+    const HORARIOS_BASE = ["09:00","10:00","11:00","12:00","13:00","15:00","16:00","17:00","18:00"];
+
+    // Horarios ya ocupados por fecha. Formato: "YYYY-MM-DD": ["HH:MM", ...]
+    // Esto es estático porque el sitio no tiene backend todavía; en cuanto el
+    // salón conecte un sistema real de reservas, esto debería venir de ahí.
+    const OCUPADOS = {};
+
+    /* =========================================================
+       Menú móvil
+       ========================================================= */
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+    const mobileNav = document.getElementById('mobile-nav');
+    mobileMenuBtn.addEventListener('click', () => {
+        const abierto = mobileNav.classList.toggle('visible');
+        mobileMenuBtn.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+        mobileMenuIcon.textContent = abierto ? 'close' : 'menu';
+    });
+    mobileNav.querySelectorAll('a, button').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileNav.classList.remove('visible');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            mobileMenuIcon.textContent = 'menu';
+        });
+    });
+
+    /* =========================================================
+       Guarda tu posición de scroll antes de salir a privacidad.html o
+       terminos.html, para poder restaurarla al volver (ver
+       iniciarEntrada() más abajo) en vez de que la página se sienta
+       reiniciada.
+       ========================================================= */
+    document.querySelectorAll('a[href="privacidad.html"], a[href="terminos.html"]').forEach(link => {
+        link.addEventListener('click', () => {
+            sessionStorage.setItem('luminaScrollY', String(window.scrollY));
+        });
+    });
+
+    /* =========================================================
+       FAQ accordion (accesible, con <button> y aria-expanded).
+       Usa la clase propia "faq-cerrada" (con transición de
+       max-height/opacity en el CSS) en vez de la utilidad "hidden"
+       de Tailwind, para que abrir/cerrar se vea suave y no obligue
+       al CDN de Tailwind a reprocesar en cada click.
+       ========================================================= */
+    document.querySelectorAll('.faq-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const content = document.getElementById(btn.getAttribute('aria-controls'));
+            const icon = btn.querySelector('.faq-icon');
+            const abierto = !content.classList.contains('faq-cerrada');
+            content.classList.toggle('faq-cerrada');
+            btn.setAttribute('aria-expanded', abierto ? 'false' : 'true');
+            icon.textContent = abierto ? 'expand_more' : 'expand_less';
+        });
+    });
+
+    /* =========================================================
+       Promociones del Mes: cuenta regresiva
+       Cada tarjeta con [data-promo-cuenta-regresiva] trae su fecha
+       límite en data-fecha-limite (formato ISO). Edita esa fecha (y
+       el texto de la tarjeta) cada mes con las promociones reales.
+       ========================================================= */
+    function actualizarCuentasRegresivasPromos(){
+        document.querySelectorAll('[data-promo-cuenta-regresiva]').forEach(el => {
+            const limite = new Date(el.dataset.fechaLimite);
+            const texto = el.querySelector('.promo-cuenta-regresiva-texto');
+            const restanteMs = limite - new Date();
+            if (restanteMs <= 0) {
+                texto.textContent = "promoción finalizada";
+                return;
+            }
+            const dias = Math.floor(restanteMs / 86400000);
+            const horas = Math.floor((restanteMs % 86400000) / 3600000);
+            const minutos = Math.floor((restanteMs % 3600000) / 60000);
+            texto.textContent = `${dias}d ${horas}h ${minutos}m`;
+        });
+    }
+    actualizarCuentasRegresivasPromos();
+    setInterval(actualizarCuentasRegresivasPromos, 60000);
+
+    document.querySelectorAll('.promo-mes-actual').forEach(el => {
+        el.textContent = `este ${new Date().toLocaleDateString('es-MX', { month: 'long' })}`;
+    });
+
+    /* =========================================================
+       Promociones del Mes: modal de detalle
+       "Ver Detalles" ya no manda directo a reservar: abre esta
+       ficha con la explicación completa y términos y condiciones.
+       Solo desde ahí, con el botón "Reservar esta promoción", se
+       pasa al modal de citas. Edita este objeto junto con las
+       tarjetas de arriba cada vez que cambien las promociones.
+       ========================================================= */
+    const PROMOCIONES = {
+        facial: {
+            etiqueta: "Oferta Limitada",
+            titulo: "2x1 en Faciales",
+            color: "#6f5957",
+            colorTexto: "#ffffff",
+            descripcion: "Aprovecha este mes de renovación: agenda tu limpieza facial y trae a una amiga, familiar o pareja. Ambas reciben el tratamiento facial completo por el precio de una sola sesión.",
+            vigencia: "Válida hasta el 31 de agosto de 2026",
+            terminos: [
+                "Aplica en el servicio de Cuidado Facial estándar.",
+                "Las dos personas deben agendar y presentarse el mismo día.",
+                "No acumulable con otras promociones, paquetes o descuentos.",
+                "Sujeta a disponibilidad de horario del salón.",
+            ],
+            servicio: "Promoción: 2x1 en Faciales (Cuidado Facial)",
+        },
+        referidos: {
+            etiqueta: "Programa de Referidos",
+            titulo: "Trae una Amiga",
+            color: "#D4AF37",
+            colorTexto: "#3d2c00",
+            descripcion: "¿Tienes una amiga que todavía no conoce Lumina Salon? Refiérela y, en cuanto complete su primera cita, ambas reciben 15% de descuento en su siguiente servicio.",
+            vigencia: "Válida hasta el 30 de septiembre de 2026",
+            terminos: [
+                "La persona referida no debe haber visitado antes el salón.",
+                "El 15% de descuento se aplica en la siguiente cita de cada una.",
+                "Debe mencionarse el nombre de la referida al momento de agendar.",
+                "No acumulable con otras promociones, paquetes o descuentos.",
+            ],
+            servicio: "Promoción: Trae una Amiga (15% de descuento)",
+        },
+        cumple: {
+            etiqueta: "Todo el Mes",
+            titulo: "Cumpleañera del Mes",
+            color: "#615b71",
+            colorTexto: "#ffffff",
+            descripcion: "Si tu cumpleaños cae este mes, celébralo con nosotras: recibe 20% de descuento en el servicio que elijas, como regalo de nuestra parte.",
+            vigencia: "Vigente todo el mes de tu cumpleaños",
+            terminos: [
+                "Presenta una identificación oficial con tu fecha de nacimiento.",
+                "El descuento aplica en un solo servicio por clienta.",
+                "Válido durante el mes calendario de tu cumpleaños.",
+                "No acumulable con otras promociones, paquetes o descuentos.",
+            ],
+            servicio: "Promoción: Cumpleañera del Mes (20% de descuento)",
+        },
+    };
+
+    const promoModal = document.getElementById('promo-modal');
+    const promoModalContent = document.getElementById('promo-modal-content');
+    const promoModalBanda = document.getElementById('promo-modal-banda');
+    const promoModalEtiqueta = document.getElementById('promo-modal-etiqueta');
+    const promoModalTitulo = document.getElementById('promo-modal-titulo');
+    const promoModalDescripcion = document.getElementById('promo-modal-descripcion');
+    const promoModalVigencia = document.getElementById('promo-modal-vigencia');
+    const promoModalTerminos = document.getElementById('promo-modal-terminos');
+    const promoModalReservar = document.getElementById('promo-modal-reservar');
+
+    function abrirPromoModal(clave){
+        const promo = PROMOCIONES[clave];
+        if(!promo) return;
+        promoModalBanda.style.background = promo.color;
+        promoModalEtiqueta.style.color = promo.colorTexto + 'cc';
+        promoModalEtiqueta.textContent = promo.etiqueta;
+        promoModalTitulo.style.color = promo.colorTexto;
+        promoModalTitulo.textContent = promo.titulo;
+        promoModalDescripcion.textContent = promo.descripcion;
+        promoModalVigencia.textContent = promo.vigencia;
+        promoModalTerminos.innerHTML = promo.terminos.map(t => `
+            <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-primary text-sm mt-1" data-icon="check_circle">check_circle</span>
+                <span class="font-body-md text-sm text-on-surface">${t}</span>
+            </li>
+        `).join('');
+        promoModalReservar.style.background = promo.color;
+        promoModalReservar.style.color = promo.colorTexto;
+        promoModalReservar.setAttribute('data-service', promo.servicio);
+
+        promoModal.classList.add('modal-abierto');
+        promoModalContent.classList.add('modal-abierto');
+        document.body.style.overflow = 'hidden';
+    }
+    function cerrarPromoModal(){
+        promoModal.classList.remove('modal-abierto');
+        promoModalContent.classList.remove('modal-abierto');
+        document.body.style.overflow = '';
+    }
+    document.querySelectorAll('[data-open-promo]').forEach(btn => {
+        btn.addEventListener('click', () => abrirPromoModal(btn.getAttribute('data-open-promo')));
+    });
+    document.getElementById('close-promo-modal').addEventListener('click', cerrarPromoModal);
+    promoModal.addEventListener('click', (e) => {
+        if(e.target === promoModal) cerrarPromoModal();
+    });
+
+    /* =========================================================
+       Modal de Galería: la sección "Galería" ya no forma parte del
+       scroll de la página principal; se abre como ventana emergente
+       al presionar "Galería" en el menú.
+       ========================================================= */
+    const galeriaModal = document.getElementById('galeria-modal');
+    const galeriaModalContent = document.getElementById('galeria-modal-content');
+
+    function abrirGaleriaModal(){
+        galeriaModal.classList.add('modal-abierto');
+        galeriaModalContent.classList.add('modal-abierto');
+        document.body.style.overflow = 'hidden';
+    }
+    function cerrarGaleriaModal(){
+        galeriaModal.classList.remove('modal-abierto');
+        galeriaModalContent.classList.remove('modal-abierto');
+        document.body.style.overflow = '';
+    }
+    document.querySelectorAll('a[href="#galeria"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            abrirGaleriaModal();
+        });
+    });
+    document.getElementById('close-galeria-modal').addEventListener('click', cerrarGaleriaModal);
+    galeriaModal.addEventListener('click', (e) => {
+        if(e.target === galeriaModal) cerrarGaleriaModal();
+    });
+
+    /* =========================================================
+       Modal de Preguntas Frecuentes: igual que el de Galería, ya no
+       forma parte del scroll de la página principal; se abre como
+       ventana emergente al presionar "FAQ" en el menú.
+       ========================================================= */
+    const faqModal = document.getElementById('faq-modal');
+    const faqModalContent = document.getElementById('faq-modal-content');
+
+    function abrirFaqModal(){
+        faqModal.classList.add('modal-abierto');
+        faqModalContent.classList.add('modal-abierto');
+        document.body.style.overflow = 'hidden';
+    }
+    function cerrarFaqModal(){
+        faqModal.classList.remove('modal-abierto');
+        faqModalContent.classList.remove('modal-abierto');
+        document.body.style.overflow = '';
+    }
+    document.querySelectorAll('a[href="#faq"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            abrirFaqModal();
+        });
+    });
+    document.getElementById('close-faq-modal').addEventListener('click', cerrarFaqModal);
+    faqModal.addEventListener('click', (e) => {
+        if(e.target === faqModal) cerrarFaqModal();
+    });
+    // Al reservar desde la ficha de la promoción, primero se cierra esta
+    // ficha; el listener general de [data-open-booking] (más abajo) es el
+    // que abre el modal de citas con el servicio ya asignado arriba.
+    promoModalReservar.addEventListener('click', cerrarPromoModal);
+
+    /* =========================================================
+       Tarjetas flotantes (Servicios y Paquetes): crecen al pasar
+       el cursor / primer toque, y muestran su información al
+       hacer click / segundo toque. En computadora basta un click
+       porque el hover ya hizo crecer la tarjeta; en celular (sin
+       hover real) se necesitan dos toques.
+       ========================================================= */
+    const tieneHoverReal = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    function crecerTarjeta(tarjeta){
+        tarjeta.classList.add('crecida');
+        tarjeta.style.transform = 'translateY(-10px) scale(1.045) rotateX(3deg) rotateY(-3deg)';
+        tarjeta.style.boxShadow = '0 24px 45px rgba(112,104,98,0.18)';
+    }
+    function expandirTarjeta(tarjeta){
+        crecerTarjeta(tarjeta);
+        tarjeta.classList.add('expandida');
+        tarjeta.setAttribute('aria-expanded', 'true');
+    }
+    function reiniciarTarjeta(tarjeta){
+        tarjeta.classList.remove('crecida', 'expandida');
+        tarjeta.style.transform = '';
+        tarjeta.style.boxShadow = '';
+        tarjeta.setAttribute('aria-expanded', 'false');
+    }
+
+    document.querySelectorAll('[data-tarjeta-flotante]').forEach(tarjeta => {
+        if (tieneHoverReal) {
+            // Computadora: el hover hace crecer la tarjeta, y un click muestra la información.
+            tarjeta.addEventListener('mouseenter', () => crecerTarjeta(tarjeta));
+            tarjeta.addEventListener('mouseleave', () => reiniciarTarjeta(tarjeta));
+            tarjeta.addEventListener('click', (e) => {
+                if (e.target.closest('[data-open-booking], [data-open-lightbox]')) return;
+                expandirTarjeta(tarjeta);
+            });
+        } else {
+            // Celular/táctil: primer toque = crece, segundo toque = muestra la información.
+            tarjeta.addEventListener('click', (e) => {
+                if (e.target.closest('[data-open-booking], [data-open-lightbox]')) return;
+                if (!tarjeta.classList.contains('crecida')) {
+                    crecerTarjeta(tarjeta);
+                } else if (!tarjeta.classList.contains('expandida')) {
+                    expandirTarjeta(tarjeta);
+                }
+            });
+            // Tocar fuera de la tarjeta la regresa a su tamaño normal.
+            document.addEventListener('click', (e) => {
+                if (!tarjeta.contains(e.target)) reiniciarTarjeta(tarjeta);
+            });
+        }
+        // Accesibilidad por teclado: Enter/Espacio muestra la información directamente.
+        tarjeta.addEventListener('keydown', (e) => {
+            if (e.target !== tarjeta) return;
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                expandirTarjeta(tarjeta);
+            }
+        });
+    });
+
+    // Efecto de scroll para el nav superior (con requestAnimationFrame para
+    // no recalcular estilos en cada pixel de scroll y que se sienta fluido
+    // en celular).
+    let navScrollTick = false;
+    window.addEventListener('scroll', () => {
+        if (navScrollTick) return;
+        navScrollTick = true;
+        requestAnimationFrame(() => {
+            const nav = document.getElementById('main-nav');
+            if(window.scrollY > 50) {
+                nav.classList.add('shadow-sm');
+                nav.classList.replace('bg-surface/80', 'bg-surface/95');
+            } else {
+                nav.classList.remove('shadow-sm');
+                nav.classList.replace('bg-surface/95', 'bg-surface/80');
+            }
+            navScrollTick = false;
+        });
+    }, { passive: true });
+
+    /* =========================================================
+       Menú del header: resalta el link de la sección que estás
+       viendo mientras haces scroll (antes solo "Inicio" se veía
+       marcado, siempre, sin importar dónde estuvieras).
+       ========================================================= */
+    const navLinksDesktop = document.querySelectorAll('.nav-link-desktop');
+    const seccionesNav = ['hero', 'servicios', 'equipo', 'testimonios', 'contacto'];
+    const observerNav = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if(!entry.isIntersecting) return;
+            navLinksDesktop.forEach(link => {
+                const activa = link.getAttribute('href') === `#${entry.target.id}`;
+                link.classList.toggle('text-primary', activa);
+                link.classList.toggle('dark:text-primary-fixed-dim', activa);
+                link.classList.toggle('border-b-2', activa);
+                link.classList.toggle('border-primary', activa);
+                link.classList.toggle('text-on-surface-variant', !activa);
+                link.classList.toggle('dark:text-outline-variant', !activa);
+            });
+        });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    seccionesNav.forEach(id => {
+        const seccion = document.getElementById(id);
+        if(seccion) observerNav.observe(seccion);
+    });
+
+    /* =========================================================
+       Barra de progreso de lectura + botón "volver arriba".
+       Un solo listener de scroll, con requestAnimationFrame para no
+       recalcular en cada evento (varios por frame), solo una vez por
+       frame como máximo.
+       ========================================================= */
+    const barraProgreso = document.getElementById('barra-progreso');
+    const botonArriba = document.getElementById('boton-arriba');
+    let scrollTicking = false;
+    function actualizarScrollUI(){
+        const alto = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const progreso = alto > 0 ? (window.scrollY / alto) * 100 : 0;
+        barraProgreso.style.width = progreso + '%';
+        botonArriba.classList.toggle('visible', window.scrollY > window.innerHeight * 0.6);
+        scrollTicking = false;
+    }
+    window.addEventListener('scroll', () => {
+        if(!scrollTicking){
+            requestAnimationFrame(actualizarScrollUI);
+            scrollTicking = true;
+        }
+    }, { passive: true });
+    actualizarScrollUI();
+    botonArriba.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* =========================================================
+       Calendario
+       ========================================================= */
+    const meses = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+
+    let fechaVista = new Date();
+    fechaVista.setDate(1);
+    let diaSeleccionado = null;
+    let horaSeleccionada = null;
+
+    const calMesLabel = document.getElementById('calMesLabel');
+    const calGrid = document.getElementById('calGrid');
+    const horariosWrap = document.getElementById('horariosWrap');
+    const horariosTitulo = document.getElementById('horariosTitulo');
+    const horariosLista = document.getElementById('horariosLista');
+    const btnConfirmar = document.getElementById('btnConfirmar');
+    const aviso = document.getElementById('aviso');
+    const inputNombre = document.getElementById('input-nombre');
+    const inputTelefono = document.getElementById('input-telefono');
+    const inputCorreo = document.getElementById('input-correo');
+    const inputServicio = document.getElementById('input-servicio');
+    const errorTelefono = document.getElementById('errorTelefono');
+    const errorCorreo = document.getElementById('errorCorreo');
+    const pasoDatos = document.getElementById('pasoDatos');
+    const pasoCalendarioHorarios = document.getElementById('pasoCalendarioHorarios');
+    const calendarioEl = document.getElementById('calendarioEl');
+    const btnSiguientePaso = document.getElementById('btnSiguientePaso');
+    const btnAtrasDatos = document.getElementById('btnAtrasDatos');
+    const btnCambiarFecha = document.getElementById('btnCambiarFecha');
+
+    /* =========================================================
+       Selector de país para el teléfono (bandera + código).
+       Lista corta pensada para las clientas del salón; se puede
+       ampliar agregando más objetos a este arreglo.
+       ========================================================= */
+    const PAISES_TELEFONO = [
+        { nombre: "México", bandera: "🇲🇽", codigo: "+52", ejemplo: "55 1234 5678" },
+        { nombre: "Estados Unidos", bandera: "🇺🇸", codigo: "+1", ejemplo: "212 555 0143" },
+        { nombre: "Canadá", bandera: "🇨🇦", codigo: "+1", ejemplo: "416 555 0142" },
+        { nombre: "España", bandera: "🇪🇸", codigo: "+34", ejemplo: "612 345 6789" },
+        { nombre: "Guatemala", bandera: "🇬🇹", codigo: "+502", ejemplo: "5512 345 678" },
+        { nombre: "Colombia", bandera: "🇨🇴", codigo: "+57", ejemplo: "300 123 4567" },
+        { nombre: "Argentina", bandera: "🇦🇷", codigo: "+54", ejemplo: "11 2345 6789" },
+    ];
+    let paisSeleccionado = PAISES_TELEFONO[0];
+
+    const selectorPais = document.getElementById('selectorPais');
+    const selectorPaisLista = document.getElementById('selectorPaisLista');
+    const paisBandera = document.getElementById('paisBandera');
+    const paisCodigo = document.getElementById('paisCodigo');
+
+    selectorPaisLista.innerHTML = PAISES_TELEFONO.map((pais, i) => `
+        <button type="button" class="selector-pais-opcion" data-indice="${i}" role="option">
+            <span class="bandera">${pais.bandera}</span> ${pais.nombre} (${pais.codigo})
+        </button>
+    `).join('');
+
+    function elegirPais(pais){
+        paisSeleccionado = pais;
+        paisBandera.textContent = pais.bandera;
+        paisCodigo.textContent = pais.codigo;
+        inputTelefono.placeholder = pais.ejemplo;
+        selectorPaisLista.classList.remove('visible');
+        selectorPais.setAttribute('aria-expanded', 'false');
+        validarTelefono();
+    }
+
+    selectorPais.addEventListener('click', () => {
+        const abierta = selectorPaisLista.classList.toggle('visible');
+        selectorPais.setAttribute('aria-expanded', abierta ? 'true' : 'false');
+    });
+    selectorPaisLista.querySelectorAll('.selector-pais-opcion').forEach(btn => {
+        btn.addEventListener('click', () => elegirPais(PAISES_TELEFONO[parseInt(btn.dataset.indice, 10)]));
+    });
+    document.addEventListener('click', (e) => {
+        if(!selectorPais.contains(e.target) && !selectorPaisLista.contains(e.target)){
+            selectorPaisLista.classList.remove('visible');
+            selectorPais.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    // Solo deja escribir dígitos y limita a 10, como pide un número de
+    // celular mexicano (o el equivalente a 10 dígitos locales de cualquier
+    // país de la lista, sin el código de país).
+    inputTelefono.addEventListener('input', () => {
+        inputTelefono.value = inputTelefono.value.replace(/\D/g, '').slice(0, 10);
+        validarTelefono();
+        actualizarBotonConfirmar();
+        actualizarBotonSiguiente();
+    });
+
+    // Rechaza patrones obviamente falsos (todos el mismo dígito, o una
+    // secuencia ascendente/descendente perfecta) que de otro modo pasarían
+    // la simple prueba de "son 10 dígitos".
+    function pareceNumeroFalso(digitos){
+        if(/^(\d)\1{9}$/.test(digitos)) return true;
+        let ascendente = true, descendente = true;
+        for(let i = 1; i < digitos.length; i++){
+            const prev = Number(digitos[i - 1]);
+            const curr = Number(digitos[i]);
+            if(curr !== (prev + 1) % 10) ascendente = false;
+            if(curr !== (prev + 9) % 10) descendente = false;
+        }
+        return ascendente || descendente;
+    }
+
+    function telefonoEsValido(){
+        const v = inputTelefono.value.trim();
+        return /^\d{10}$/.test(v) && !pareceNumeroFalso(v);
+    }
+
+    function validarTelefono(){
+        const vacio = inputTelefono.value.trim().length === 0;
+        const valido = telefonoEsValido();
+        if(!vacio && !valido){
+            errorTelefono.classList.add('visible');
+            inputTelefono.classList.add('campo-invalido');
+        } else {
+            errorTelefono.classList.remove('visible');
+            inputTelefono.classList.remove('campo-invalido');
+        }
+        return valido;
+    }
+
+    function correoEsValido(){
+        return inputCorreo.value.trim().length > 0 && inputCorreo.checkValidity();
+    }
+
+    function validarCorreo(){
+        const vacio = inputCorreo.value.trim().length === 0;
+        const valido = correoEsValido();
+        if(!vacio && !valido){
+            errorCorreo.classList.add('visible');
+            inputCorreo.classList.add('campo-invalido');
+        } else {
+            errorCorreo.classList.remove('visible');
+            inputCorreo.classList.remove('campo-invalido');
+        }
+        return valido;
+    }
+
+    inputCorreo.addEventListener('input', () => {
+        validarCorreo();
+        actualizarBotonConfirmar();
+        actualizarBotonSiguiente();
+    });
+
+    function telefonoCompleto(){
+        return `${paisSeleccionado.codigo} ${inputTelefono.value.trim()}`;
+    }
+
+    function formatoFecha(d){
+      const y = d.getFullYear();
+      const m = String(d.getMonth()+1).padStart(2,'0');
+      const day = String(d.getDate()).padStart(2,'0');
+      return `${y}-${m}-${day}`;
+    }
+
+    // Datos de DEMOSTRACIÓN: ocupa algunos horarios en los próximos días para
+    // que el calendario no se vea vacío mientras el sitio no tiene backend real.
+    // En cuanto haya un sistema de reservas conectado, esto debe borrarse y
+    // OCUPADOS debe llenarse desde ahí.
+    (function poblarOcupadosDemo(){
+        const hoy = new Date();
+        const patrones = [
+            { dias: 1, horas: ["09:00","10:00","16:00"] },
+            { dias: 2, horas: ["11:00","12:00"] },
+            { dias: 3, horas: ["15:00","17:00","18:00"] },
+            { dias: 5, horas: ["09:00"] },
+        ];
+        patrones.forEach(({dias, horas}) => {
+            const fecha = new Date(hoy);
+            fecha.setDate(fecha.getDate() + dias);
+            OCUPADOS[formatoFecha(fecha)] = horas;
+        });
+    })();
+
+    function esPasado(d){
+      const hoy = new Date();
+      hoy.setHours(0,0,0,0);
+      return d < hoy;
+    }
+
+    function pintarCalendario(){
+      calMesLabel.textContent = `${meses[fechaVista.getMonth()]} ${fechaVista.getFullYear()}`;
+      calGrid.innerHTML = "";
+      const primerDiaSemana = fechaVista.getDay();
+      const diasEnMes = new Date(fechaVista.getFullYear(), fechaVista.getMonth()+1, 0).getDate();
+      for(let i=0; i<primerDiaSemana; i++){
+        calGrid.appendChild(document.createElement('div'));
+      }
+      const hoyStr = formatoFecha(new Date());
+      for(let dia=1; dia<=diasEnMes; dia++){
+        const fecha = new Date(fechaVista.getFullYear(), fechaVista.getMonth(), dia);
+        const fechaStr = formatoFecha(fecha);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cal-dia';
+        btn.textContent = dia;
+        if(fechaStr === hoyStr) btn.classList.add('hoy');
+        if(fechaStr === diaSeleccionado) btn.classList.add('seleccionado');
+        if(esPasado(fecha)){
+          btn.disabled = true;
+        } else {
+          btn.addEventListener('click', () => seleccionarDia(fechaStr));
+        }
+        calGrid.appendChild(btn);
+      }
+    }
+
+    function datosDeContactoValidos(){
+        return !!(inputNombre.value.trim() && telefonoEsValido() && correoEsValido());
+    }
+    function actualizarBotonConfirmar(){
+        btnConfirmar.disabled = !(datosDeContactoValidos() && horaSeleccionada);
+    }
+    function actualizarBotonSiguiente(){
+        if(btnSiguientePaso) btnSiguientePaso.disabled = !datosDeContactoValidos();
+    }
+    inputNombre.addEventListener('input', () => { actualizarBotonConfirmar(); actualizarBotonSiguiente(); });
+    actualizarBotonSiguiente();
+
+    /* =========================================================
+       Reserva por pasos en celular: datos -> calendario -> horarios.
+       En escritorio estas funciones no importan porque el CSS de
+       .paso-reserva solo aplica hasta 767px de ancho (todo se ve
+       junto, como siempre).
+       ========================================================= */
+    function irAPasoDatos(){
+        pasoDatos.classList.add('paso-activo');
+        pasoCalendarioHorarios.classList.remove('paso-activo');
+    }
+    function irAPasoCalendario(){
+        pasoDatos.classList.remove('paso-activo');
+        pasoCalendarioHorarios.classList.add('paso-activo');
+    }
+    btnSiguientePaso.addEventListener('click', () => {
+        if(!datosDeContactoValidos()) return;
+        irAPasoCalendario();
+    });
+    btnAtrasDatos.addEventListener('click', irAPasoDatos);
+    btnCambiarFecha.addEventListener('click', () => {
+        diaSeleccionado = null;
+        horaSeleccionada = null;
+        horariosWrap.classList.remove('visible');
+        calendarioEl.classList.remove('oculto');
+        actualizarBotonConfirmar();
+        aviso.textContent = "";
+    });
+
+    function seleccionarDia(fechaStr){
+      diaSeleccionado = fechaStr;
+      horaSeleccionada = null;
+      pintarCalendario();
+      pintarHorarios();
+      horariosWrap.classList.add('visible');
+      calendarioEl.classList.add('oculto');
+      actualizarBotonConfirmar();
+      aviso.textContent = "";
+    }
+
+    function pintarHorarios(){
+      const ocupadosHoy = OCUPADOS[diaSeleccionado] || [];
+      const disponibles = HORARIOS_BASE.filter(h => !ocupadosHoy.includes(h)).sort();
+      const ocupados = HORARIOS_BASE.filter(h => ocupadosHoy.includes(h)).sort();
+      const [y,m,d] = diaSeleccionado.split('-');
+      const fechaLegible = new Date(y, m-1, d).toLocaleDateString('es-MX', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+      horariosTitulo.textContent = `Horarios disponibles para el ${fechaLegible} son los siguientes:`;
+      horariosLista.innerHTML = "";
+      disponibles.forEach(hora => {
+        const el = document.createElement('div');
+        el.className = 'horario';
+        el.textContent = hora;
+        el.addEventListener('click', () => seleccionarHora(hora, el));
+        horariosLista.appendChild(el);
+      });
+      ocupados.forEach(hora => {
+        const el = document.createElement('div');
+        el.className = 'horario ocupado';
+        el.textContent = hora;
+        horariosLista.appendChild(el);
+      });
+    }
+
+    function seleccionarHora(hora, el){
+      document.querySelectorAll('.horario.seleccionado').forEach(n => n.classList.remove('seleccionado'));
+      el.classList.add('seleccionado');
+      horaSeleccionada = hora;
+      actualizarBotonConfirmar();
+    }
+
+    document.getElementById('mesAnterior').addEventListener('click', () => {
+      fechaVista.setMonth(fechaVista.getMonth()-1);
+      pintarCalendario();
+    });
+    document.getElementById('mesSiguiente').addEventListener('click', () => {
+      fechaVista.setMonth(fechaVista.getMonth()+1);
+      pintarCalendario();
+    });
+
+    pintarCalendario();
+
+    /* =========================================================
+       Modal de reservas: abrir/cerrar
+       ========================================================= */
+    const modal = document.getElementById('booking-modal');
+    const modalContent = document.getElementById('booking-modal-content');
+    const closeModalBtn = document.getElementById('close-modal');
+
+    function abrirModal(servicio){
+        if(servicio) inputServicio.value = servicio;
+        modal.classList.add('modal-abierto');
+        modalContent.classList.add('modal-abierto');
+        document.body.style.overflow = 'hidden';
+    }
+    function cerrarModal(){
+        modal.classList.remove('modal-abierto');
+        modalContent.classList.remove('modal-abierto');
+        document.body.style.overflow = '';
+        irAPasoDatos();
+    }
+
+    // Solo los elementos marcados explícitamente abren el modal de reservas
+    // (antes esto se detectaba por texto del botón, lo que hacía que el
+    // botón flotante de WhatsApp abriera el modal por error en vez de
+    // llevar directo a WhatsApp).
+    document.querySelectorAll('[data-open-booking]').forEach(el => {
+        el.addEventListener('click', (e) => {
+            e.preventDefault();
+            cerrarGaleriaModal();
+            cerrarFaqModal();
+            abrirModal(el.getAttribute('data-service'));
+        });
+    });
+
+    closeModalBtn.addEventListener('click', cerrarModal);
+
+    /* =========================================================
+       Abrir el modal de reservas automáticamente al llegar con
+       ?abrir=reservas en la URL (usado por servicios.html, que no
+       duplica el calendario y en cambio manda aquí a la clienta).
+       Limpia la URL después para que un refresh no reabra el modal.
+       ========================================================= */
+    (function abrirReservaDesdeUrl(){
+        const params = new URLSearchParams(location.search);
+        if (params.get('abrir') !== 'reservas') return;
+        const servicioUrl = params.get('servicio');
+        const espera = sessionStorage.getItem('luminaPreloaderVisto') ? 300 : 1300;
+        window.addEventListener('load', () => {
+            setTimeout(() => abrirModal(servicioUrl || null), espera);
+        });
+        const urlLimpia = location.pathname + location.hash;
+        history.replaceState(null, '', urlLimpia);
+    })();
+
+    /* =========================================================
+       Lightbox de galería
+       ========================================================= */
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const closeLightboxBtn = document.getElementById('close-lightbox');
+
+    document.querySelectorAll('#galeria [data-open-lightbox]').forEach(boton => {
+        boton.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const img = boton.closest('[data-tarjeta-flotante]').querySelector('img');
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightboxModal.classList.remove('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                lightboxImg.classList.remove('scale-95', 'opacity-0');
+                lightboxImg.classList.add('scale-100', 'opacity-100');
+            }, 50);
+        });
+    });
+
+    const closeLightbox = () => {
+        lightboxImg.classList.remove('scale-100', 'opacity-100');
+        lightboxImg.classList.add('scale-95', 'opacity-0');
+        setTimeout(() => {
+            lightboxModal.classList.add('opacity-0', 'pointer-events-none');
+            lightboxImg.src = '';
+        }, 300);
+    };
+    closeLightboxBtn.addEventListener('click', closeLightbox);
+    lightboxModal.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+    });
+
+    /* =========================================================
+       Confirmar cita -> abre WhatsApp con el mensaje pre-armado
+       (no hay backend, así que esto es lo que realmente entrega
+       la solicitud al salón sin necesidad de servidor).
+       ========================================================= */
+    const bookingFlow = document.getElementById('booking-flow');
+    const successFlow = document.getElementById('success-flow');
+    const successDate = document.getElementById('success-date');
+    const btnText = document.getElementById('btn-text');
+    const btnSpinner = document.getElementById('btn-spinner');
+    const btnDone = document.getElementById('btn-done');
+    const btnIrWhatsapp = document.getElementById('btn-ir-whatsapp');
+    let mensajeWhatsappPendiente = '';
+
+    btnConfirmar.addEventListener('click', () => {
+        if(!validarTelefono()){
+            inputTelefono.focus();
+            return;
+        }
+        if(!validarCorreo()){
+            inputCorreo.focus();
+            return;
+        }
+        btnConfirmar.disabled = true;
+        btnText.textContent = "Reservando...";
+        btnSpinner.classList.remove('hidden');
+
+        const [y,m,d] = diaSeleccionado.split('-');
+        const fechaLegible = new Date(y, m-1, d).toLocaleDateString('es-MX', { weekday:'long', day:'numeric', month:'long' });
+        const telefonoCompletoTexto = telefonoCompleto();
+        const correo = inputCorreo.value.trim();
+
+        const mensaje = `Hola, quisiera agendar una cita en Lumina Salon.%0A%0A` +
+            `Nombre: ${encodeURIComponent(inputNombre.value.trim())}%0A` +
+            `Teléfono: ${encodeURIComponent(telefonoCompletoTexto)}%0A` +
+            (correo ? `Correo: ${encodeURIComponent(correo)}%0A` : '') +
+            `Servicio: ${encodeURIComponent(inputServicio.value)}%0A` +
+            `Fecha: ${encodeURIComponent(fechaLegible)}%0A` +
+            `Hora: ${encodeURIComponent(horaSeleccionada)}`;
+
+        setTimeout(() => {
+            mensajeWhatsappPendiente = mensaje;
+
+            if(correo){
+                enviarCorreoConfirmacion({
+                    nombre: inputNombre.value.trim(),
+                    correo: correo,
+                    telefono: telefonoCompletoTexto,
+                    servicio: inputServicio.value,
+                    fecha: fechaLegible,
+                    hora: horaSeleccionada,
+                });
+            }
+
+            successDate.innerHTML = `${fechaLegible}<br>a las ${horaSeleccionada}`;
+            bookingFlow.classList.add('hidden');
+            successFlow.classList.remove('hidden');
+            successFlow.classList.add('flex');
+
+            btnText.textContent = "Continuar con la reservación";
+            btnSpinner.classList.add('hidden');
+        }, 600);
+    });
+
+    btnIrWhatsapp.addEventListener('click', () => {
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${mensajeWhatsappPendiente}`, '_blank');
+    });
+
+
+    btnDone.addEventListener('click', () => {
+        cerrarModal();
+        setTimeout(() => {
+            bookingFlow.classList.remove('hidden');
+            successFlow.classList.add('hidden');
+            successFlow.classList.remove('flex');
+            diaSeleccionado = null;
+            horaSeleccionada = null;
+            inputNombre.value = '';
+            inputTelefono.value = '';
+            inputCorreo.value = '';
+            validarTelefono();
+            validarCorreo();
+            pintarCalendario();
+            horariosWrap.classList.remove('visible');
+            calendarioEl.classList.remove('oculto');
+            btnConfirmar.disabled = true;
+            actualizarBotonSiguiente();
+        }, 500);
+    });
+
+    /* =========================================================
+       Entrada de la página (preloader -> hero)
+       Controlada con CSS puro (arriba, en <style>) para que sea
+       fluida desde el primer momento y nunca dependa de que GSAP
+       termine de cargar. Si la conexión es lenta o el CDN de GSAP
+       falla, la red de seguridad de abajo garantiza que la entrada
+       se muestre de todos modos.
+
+       El preloader animado (logo + línea) solo se ve la primera vez
+       en la sesión del navegador: si vuelves a index.html (por
+       ejemplo, con la flechita "Volver al inicio" de privacidad.html
+       o terminos.html, o con el botón "atrás"), aparece de inmediato
+       sin repetir la animación, para que no se sienta como si la
+       página se hubiera reiniciado. Si además veníamos de esas
+       páginas, se restaura la posición de scroll que tenías antes de
+       salir (guardada por el listener de esos links, más abajo).
+       ========================================================= */
+    let entradaIniciada = false;
+    function iniciarEntrada(){
+        if (entradaIniciada) return;
+        entradaIniciada = true;
+
+        const preloader = document.getElementById('preloader');
+        const texto = document.getElementById('preloader-text');
+        const linea = document.getElementById('preloader-line');
+        const hero = document.querySelector('.hero-entrada');
+        const yaVioPreloader = sessionStorage.getItem('luminaPreloaderVisto');
+        const scrollYGuardado = sessionStorage.getItem('luminaScrollY');
+        const vieneDeVuelta = /\/(privacidad|terminos)\.html/.test(document.referrer) && scrollYGuardado !== null;
+
+        function restaurarScroll(){
+            if (vieneDeVuelta) {
+                window.scrollTo(0, parseInt(scrollYGuardado, 10) || 0);
+                sessionStorage.removeItem('luminaScrollY');
+            } else {
+                window.scrollTo(0, 0);
+            }
+        }
+
+        sessionStorage.setItem('luminaPreloaderVisto', '1');
+
+        if (yaVioPreloader) {
+            // Ya se vio el preloader esta sesión: aparece todo de inmediato.
+            preloader.classList.add('oculto');
+            preloader.style.display = 'none';
+            if (hero) hero.classList.add('visible');
+            restaurarScroll();
+            return;
+        }
+
+        requestAnimationFrame(() => {
+            texto.classList.add('visible');
+            linea.classList.add('visible');
+        });
+
+        setTimeout(() => {
+            preloader.classList.add('oculto');
+            if (hero) hero.classList.add('visible');
+            restaurarScroll();
+            setTimeout(() => { preloader.style.display = 'none'; }, 550);
+        }, 650);
+    }
+    window.addEventListener('load', iniciarEntrada);
+    // Red de seguridad: pase lo que pase con recursos externos, la entrada
+    // nunca debe tardar más de ~2 segundos en empezar.
+    setTimeout(iniciarEntrada, 2000);
+    // Si vuelves a esta página con el botón "atrás" del navegador (se
+    // restaura desde memoria/bfcache y "load" no se vuelve a disparar),
+    // igual queremos aparecer arriba del todo.
+    window.addEventListener('pageshow', (event) => {
+        // Solo actúa en una restauración real desde bfcache (botón
+        // atrás/adelante del navegador): ahí 'load' no se vuelve a
+        // disparar, así que iniciarEntrada() no corre por sí sola. En una
+        // carga normal no hacemos nada aquí: iniciarEntrada() ya decidió
+        // el scroll correcto (arriba, o restaurado si vienes de
+        // privacidad.html/terminos.html).
+        if (!event.persisted) return;
+        const scrollYGuardado = sessionStorage.getItem('luminaScrollY');
+        const vieneDeVuelta = /\/(privacidad|terminos)\.html/.test(document.referrer) && scrollYGuardado !== null;
+        if (vieneDeVuelta) {
+            window.scrollTo(0, parseInt(scrollYGuardado, 10) || 0);
+            sessionStorage.removeItem('luminaScrollY');
+        } else {
+            window.scrollTo(0, 0);
+        }
+    });
+
+    /* =========================================================
+       GSAP Animations (mejora progresiva: los scripts de GSAP
+       cargan con "defer" para no bloquear el resto de la página,
+       así que este bloque espera a DOMContentLoaded para revisar
+       si ya están disponibles. Si no cargaron, el resto del sitio
+       sigue funcionando y visible con normalidad, solo sin estas
+       animaciones extra de scroll.)
+       ========================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+        if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.utils.toArray('section').forEach(section => {
+            if(section.id !== 'hero') {
+                gsap.from(section.querySelectorAll('h2, h3, p, .bg-surface, .bg-primary-container, img'), {
+                    y: 28,
+                    opacity: 0,
+                    duration: 0.7,
+                    stagger: 0.08,
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: section,
+                        start: "top 80%",
+                        toggleActions: "play none none reverse"
+                    }
+                });
+            }
+        });
+
+        gsap.to("#sobre-nosotros img", {
+            yPercent: 15,
+            ease: "none",
+            scrollTrigger: {
+                trigger: "#sobre-nosotros",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true
+            }
+        });
+    });
+
+    // Enlaces dependientes de WHATSAPP_NUMBER (mantiene el número en un solo lugar)
+    document.getElementById('whatsapp-float').href = `https://wa.me/${WHATSAPP_NUMBER}?text=Hola%2C%20quisiera%20agendar%20una%20cita`;
+
+    /* =========================================================
+       Newsletter del footer
+       Sin backend propio: reutiliza la misma configuración de
+       EmailJS que la confirmación de citas (arriba, EMAILJS_PUBLIC_KEY
+       y compañía). Si no la has llenado, el formulario igual valida
+       el correo y da las gracias, solo que no se envía nada hasta que
+       configures EmailJS con un template para este caso.
+       ========================================================= */
+    const newsletterForm = document.getElementById('newsletter-form');
+    if (newsletterForm) {
+        newsletterForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const emailInput = document.getElementById('newsletter-email');
+            const mensaje = document.getElementById('newsletter-mensaje');
+            const correo = emailInput.value.trim();
+            if (!emailInput.checkValidity() || !correo) {
+                emailInput.focus();
+                return;
+            }
+            enviarCorreoConfirmacion({ tipo: 'newsletter', correo: correo });
+            newsletterForm.classList.add('hidden');
+            mensaje.textContent = '¡Gracias! Ya estás suscrita a nuestras promociones.';
+            mensaje.classList.remove('hidden');
+        });
+    }
+</script>
+</body></html>

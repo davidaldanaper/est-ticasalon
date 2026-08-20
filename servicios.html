@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<script>
+  if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+  window.scrollTo(0, 0);
+</script>
+<title>Catálogo de Servicios | Lumina Salon Boutique</title>
+<meta name="description" content="Catálogo completo de servicios de Lumina Salon Boutique: diseño de cabello, spa de uñas y cuidado facial, con precios y duración de ejemplo.">
+<link rel="canonical" href="https://enestalologramos.vercel.app/servicios.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#6f5957">
+<meta property="og:title" content="Catálogo de Servicios | Lumina Salon Boutique">
+<meta property="og:description" content="Diseño de cabello, spa de uñas y cuidado facial: precios y duración de cada servicio.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://enestalologramos.vercel.app/servicios.html">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;icon_names=arrow_back,call,schedule&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root{ --dorado: #6f5957; }
+  body{ font-family: 'Plus Jakarta Sans', Arial, sans-serif; }
+  h1,h2,h3{ font-family: Georgia, 'Playfair Display', serif; }
+  html{ -webkit-tap-highlight-color: transparent; }
+  a, button{ touch-action: manipulation; }
+  .material-symbols-outlined{ font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  #whatsapp-float::before{
+      content: ""; position: absolute; inset: 0; border-radius: 9999px;
+      background: #25D366; opacity: .6; z-index: -1;
+      animation: whatsapp-pulso 2.2s ease-out infinite;
+  }
+  @keyframes whatsapp-pulso{ 0%{ transform: scale(1); opacity: .5; } 100%{ transform: scale(1.8); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce){ #whatsapp-float::before{ display:none; } }
+</style>
+<script id="tailwind-config">
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          background: "#fbf9f4",
+          primary: "#6f5957",
+          "on-surface": "#1b1c19",
+          "on-surface-variant": "#4f4443",
+          "surface": "#fbf9f4",
+          "surface-bright": "#ffffff",
+          "surface-container-highest": "#e4e2dd",
+        },
+        fontFamily: {
+          "display": ["Playfair Display"],
+          "body": ["Plus Jakarta Sans"],
+        },
+      },
+    },
+  }
+</script>
+</head>
+<body class="bg-background text-on-surface antialiased overflow-x-hidden">
+
+<header class="sticky top-0 z-40 bg-background/90 backdrop-blur-md border-b border-surface-container-highest">
+<div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+<a href="index.html" class="inline-flex items-center gap-1 text-sm text-primary hover:underline shrink-0" id="link-volver">
+<span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span> Inicio
+</a>
+<span class="font-display text-lg tracking-widest text-primary hidden sm:block">LUMINA SALON</span>
+<a href="tel:+525512345678" class="text-primary hover:opacity-80 shrink-0" aria-label="Llamar al salón">
+<span class="material-symbols-outlined" aria-hidden="true">call</span>
+</a>
+</div>
+</header>
+
+<main class="max-w-5xl mx-auto px-6 py-12 md:py-16">
+
+<div class="mb-8">
+<span class="inline-flex items-center gap-1.5 bg-primary/10 border border-primary/30 text-primary text-[10px] uppercase tracking-widest rounded-full px-3 py-1.5">
+Demo — contenido, precios y duración de ejemplo
+</span>
+</div>
+
+<h1 class="font-display text-3xl md:text-5xl mb-4">Catálogo de Servicios</h1>
+<p class="text-base md:text-lg text-on-surface-variant max-w-2xl mb-10">
+El detalle completo de cada línea de servicio de Lumina Salon: qué incluye, cuánto dura y su precio de referencia.
+Para elegir día y hora con nuestro calendario de reservas, hazlo desde la página principal.
+</p>
+
+<div class="flex flex-col sm:flex-row gap-3 mb-14">
+<a href="index.html?abrir=reservas" class="text-center bg-primary hover:opacity-90 text-white text-sm uppercase tracking-widest font-semibold px-6 py-3.5 rounded-full transition-opacity">Reservar con calendario</a>
+<a href="https://wa.me/525512345678?text=Hola%2C%20quisiera%20más%20información%20sobre%20sus%20servicios" target="_blank" rel="noopener" class="text-center border-2 border-primary text-primary hover:bg-primary hover:text-white text-sm uppercase tracking-widest font-semibold px-6 py-3.5 rounded-full transition-colors flex items-center justify-center gap-2">
+<svg fill="currentColor" height="16" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.347-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.876 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"></path></svg>
+Preguntar por WhatsApp
+</a>
+</div>
+
+<!-- ============== Diseño de Cabello ============== -->
+<section class="mb-16" id="cabello">
+<div class="grid grid-cols-1 md:grid-cols-5 gap-8 items-start">
+<div class="md:col-span-2 rounded-2xl overflow-hidden shadow-md aspect-[4/3]">
+<img class="object-cover w-full h-full" alt="Estilista peinando un cabello largo, sano y brillante en ondas suaves." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYkAEIkuiL3E-T02NitwnBur4REBD4Y6Z_jAfnsEt1vjVuJ_z77A3VlNoOvAVnkObvuqq_ePWNFc_Duu1gXBQu1D7hzeSKpEC_pvpoBv-qBs_SbDTzpHSGeUsxKh-pCuR6s1b-LtLHpogKRawU7lnpw8y1AokAjDrFYT7TUPiqigaI09vkWLuRsj4BnzN5g4GRCscZKPudOd0TdGIQrADoDbX5WGIQhE5e-Ilecd-bi8ZXpeqKxtlqMWCWEm-Oplu-TYIuk8LxMDCi" loading="lazy" decoding="async"/>
+</div>
+<div class="md:col-span-3">
+<h2 class="font-display text-2xl md:text-3xl mb-2">Diseño de Cabello</h2>
+<p class="text-on-surface-variant mb-6">Cortes personalizados, colorimetría experta y tratamientos de hidratación profunda para un cabello radiante.</p>
+<ul class="divide-y divide-surface-container-highest border-t border-b border-surface-container-highest">
+<li class="flex items-center justify-between gap-4 py-4">
+<div><p class="font-semibold text-sm">Corte y Peinado</p><p class="text-xs text-on-surface-variant flex items-center gap-1 mt-0.5"><span class="material-symbols-outlined text-sm" aria-hidden="true">schedule</span>45 min</p></div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="font-semibold text-primary">$650 MXN</span>
+<a class="text-xs uppercase tracking-widest text-primary border-b border-primary/60 pb-0.5 whitespace-nowrap" href="https://wa.me/525512345678?text=Hola%2C%20me%20interesa%20reservar%20Corte%20y%20Peinado" target="_blank" rel="noopener">Reservar</a>
+</div>
+</li>
+<li class="flex items-center justify-between gap-4 py-4">
+<div><p class="font-semibold text-sm">Color Completo</p><p class="text-xs text-on-surface-variant flex items-center gap-1 mt-0.5"><span class="material-symbols-outlined text-sm" aria-hidden="true">schedule</span>2 horas</p></div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="font-semibold text-primary">$1,400 MXN</span>
+<a class="text-xs uppercase tracking-widest text-primary border-b border-primary/60 pb-0.5 whitespace-nowrap" href="https://wa.me/525512345678?text=Hola%2C%20me%20interesa%20reservar%20Color%20Completo" target="_blank" rel="noopener">Reservar</a>
+</div>
+</li>
+<li class="flex items-center justify-between gap-4 py-4">
+<div><p class="font-semibold text-sm">Balayage</p><p class="text-xs text-on-surface-variant flex items-center gap-1 mt-0.5"><span class="material-symbols-outlined text-sm" aria-hidden="true">schedule</span>2.5 horas</p></div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="font-semibold text-primary">$1,800 MXN</span>
+<a class="text-xs uppercase tracking-widest text-primary border-b border-primary/60 pb-0.5 whitespace-nowrap" href="https://wa.me/525512345678?text=Hola%2C%20me%20interesa%20reservar%20Balayage" target="_blank" rel="noopener">Reservar</a>
+</div>
+</li>
+<li class="flex items-center justify-between gap-4 py-4">
+<div><p class="font-semibold text-sm">Tratamiento de Keratina</p><p class="text-xs text-on-surface-variant flex items-center gap-1 mt-0.5"><span class="material-symbols-outlined text-sm" aria-hidden="true">schedule</span>2 horas</p></div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="font-semibold text-primary">$2,200 MXN</span>
+<a class="text-xs uppercase tracking-widest text-primary border-b border-primary/60 pb-0.5 whitespace-nowrap" href="https://wa.me/525512345678?text=Hola%2C%20me%20interesa%20reservar%20Tratamiento%20de%20Keratina" target="_blank" rel="noopener">Reservar</a>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ============== Spa de Uñas ============== -->
+<section class="mb-16" id="unas">
+<div class="grid grid-cols-1 md:grid-cols-5 gap-8 items-start">
+<div class="md:col-span-2 rounded-2xl overflow-hidden shadow-md aspect-[4/3] md:order-2">
+<img class="object-cover w-full h-full" alt="Manicura minimalista en tono lavanda pastel sobre tela beige." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAskHwGwWCSoVg5mx1qAlF27ym9euw6sbo09Kcf6nl3RLz-bPn7YOmImFnhzmnYpxq3WraGrP9ExKtNa_Yj0uwj-dBNc4G3Db6tZGbOEf8naTshk0iArKnlkwWWfdaUXsVhYUJlYBzH1u3RmjUAbY0tKytCSPH6LC_Dc4SxFzKmjvlEKJTUi97xaKrZQcbVLPtopW_1BjMPAhtOC_UUPMMt0rLxkp0RYZ0JsFyNV70klkKhVvAk4aBO4vniJLuQe0oZxm7eMjur2me2" loading="lazy" decoding="async"/>
+</div>
+<div class="md:col-span-3 md:order-1">
+<h2 class="font-display text-2xl md:text-3xl mb-2">Spa de Uñas</h2>
+<p class="text-on-surface-variant mb-6">Manicura y pedicura clínica con acabados impecables, con productos premium para la salud de tus manos y pies.</p>
+<ul class="divide-y divide-surface-container-highest border-t border-b border-surface-container-highest">
+<li class="flex items-center justify-between gap-4 py-4">
+<div><p class="font-semibold text-sm">Manicura Spa</p><p class="text-xs text-on-surface-variant flex items-center gap-1 mt-0.5"><span class="material-symbols-outlined text-sm" aria-hidden="true">schedule</span>45 min</p></div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="font-semibold text-primary">$450 MXN</span>
+<a class="text-xs uppercase tracking-widest text-primary border-b border-primary/60 pb-0.5 whitespace-nowrap" href="https://wa.me/525512345678?text=Hola%2C%20me%20interesa%20reservar%20Manicura%20Spa" target="_blank" rel="noopener">Reservar</a>
+</div>
+</li>
+<li class="flex items-center justify-between gap-4 py-4">
+<div><p class="font-semibold text-sm">Pedicura Spa</p><p class="text-xs text-on-surface-variant flex items-center gap-1 mt-0.5"><span class="material-symbols-outlined text-sm" aria-hidden="true">schedule</span>60 min</p></div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="font-semibold text-primary">$550 MXN</span>
+<a class="text-xs uppercase tracking-widest text-primary border-b border-primary/60 pb-0.5 whitespace-nowrap" href="https://wa.me/525512345678?text=Hola%2C%20me%20interesa%20reservar%20Pedicura%20Spa" target="_blank" rel="noopener">Reservar</a>
+</div>
+</li>
+<li class="flex items-center justify-between gap-4 py-4">
+<div><p class="font-semibold text-sm">Uñas Acrílicas / Gel</p><p class="text-xs text-on-surface-variant flex items-center gap-1 mt-0.5"><span class="material-symbols-outlined text-sm" aria-hidden="true">schedule</span>90 min</p></div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="font-semibold text-primary">$850 MXN</span>
+<a class="text-xs uppercase tracking-widest text-primary border-b border-primary/60 pb-0.5 whitespace-nowrap" href="https://wa.me/525512345678?text=Hola%2C%20me%20interesa%20reservar%20Uñas%20Acrílicas%20%2F%20Gel" target="_blank" rel="noopener">Reservar</a>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ============== Cuidado Facial ============== -->
+<section class="mb-16" id="facial">
+<div class="grid grid-cols-1 md:grid-cols-5 gap-8 items-start">
+<div class="md:col-span-2 rounded-2xl overflow-hidden shadow-md aspect-[4/3]">
+<img class="object-cover w-full h-full" alt="Esteticista aplicando un masaje facial relajante a una clienta con piel luminosa." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7sel-XTqEuHWuKrMsEnZv-TTWpOxCPvOdXvCxHdInkBi1O0L4O5-YGVA9KuyUnxoJfUUgcT6jwSP0eDLN9rGjBxLzP89OA0YBc0pgyenM_HqmygZGk4Fg510raEKv3nOZYXGzj24GP_llryF4LfwMoXR6L45rsT47nCuT82YMSf6gxQZRd2cGuull-yErbNUCSt8bdZdwjLM3ltd0EEM0RtnTKCeFdnzDf1GqHV5veKznXwISjor6ygAG3ukXOs1h6GoXWHW9B-ea" loading="lazy" decoding="async"/>
+</div>
+<div class="md:col-span-3">
+<h2 class="font-display text-2xl md:text-3xl mb-2">Cuidado Facial</h2>
+<p class="text-on-surface-variant mb-6">Limpiezas profundas, terapias de hidratación y tratamientos antiedad personalizados para tu piel.</p>
+<ul class="divide-y divide-surface-container-highest border-t border-b border-surface-container-highest">
+<li class="flex items-center justify-between gap-4 py-4">
+<div><p class="font-semibold text-sm">Limpieza Facial Profunda</p><p class="text-xs text-on-surface-variant flex items-center gap-1 mt-0.5"><span class="material-symbols-outlined text-sm" aria-hidden="true">schedule</span>60 min</p></div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="font-semibold text-primary">$950 MXN</span>
+<a class="text-xs uppercase tracking-widest text-primary border-b border-primary/60 pb-0.5 whitespace-nowrap" href="https://wa.me/525512345678?text=Hola%2C%20me%20interesa%20reservar%20Limpieza%20Facial%20Profunda" target="_blank" rel="noopener">Reservar</a>
+</div>
+</li>
+<li class="flex items-center justify-between gap-4 py-4">
+<div><p class="font-semibold text-sm">Hidratación Profunda</p><p class="text-xs text-on-surface-variant flex items-center gap-1 mt-0.5"><span class="material-symbols-outlined text-sm" aria-hidden="true">schedule</span>50 min</p></div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="font-semibold text-primary">$850 MXN</span>
+<a class="text-xs uppercase tracking-widest text-primary border-b border-primary/60 pb-0.5 whitespace-nowrap" href="https://wa.me/525512345678?text=Hola%2C%20me%20interesa%20reservar%20Hidratación%20Profunda" target="_blank" rel="noopener">Reservar</a>
+</div>
+</li>
+<li class="flex items-center justify-between gap-4 py-4">
+<div><p class="font-semibold text-sm">Tratamiento Antiedad</p><p class="text-xs text-on-surface-variant flex items-center gap-1 mt-0.5"><span class="material-symbols-outlined text-sm" aria-hidden="true">schedule</span>75 min</p></div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="font-semibold text-primary">$1,350 MXN</span>
+<a class="text-xs uppercase tracking-widest text-primary border-b border-primary/60 pb-0.5 whitespace-nowrap" href="https://wa.me/525512345678?text=Hola%2C%20me%20interesa%20reservar%20Tratamiento%20Antiedad" target="_blank" rel="noopener">Reservar</a>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</section>
+
+<div class="text-center pt-6 border-t border-surface-container-highest">
+<p class="text-sm text-on-surface-variant mb-4">¿No sabes cuál elegir? Cuéntanos qué buscas y te orientamos.</p>
+<a href="index.html?abrir=reservas" class="inline-block bg-primary hover:opacity-90 text-white text-sm uppercase tracking-widest font-semibold px-8 py-3.5 rounded-full transition-opacity">Reservar cita</a>
+</div>
+
+</main>
+
+<footer class="border-t border-surface-container-highest mt-8">
+<div class="max-w-5xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+<p class="text-sm text-on-surface-variant/70">© 2026 Lumina Salon Boutique. Ciudad de México.</p>
+<nav class="flex items-center gap-4">
+<a class="text-sm text-on-surface-variant/70 hover:text-primary underline" href="privacidad.html">Aviso de Privacidad</a>
+<a class="text-sm text-on-surface-variant/70 hover:text-primary underline" href="terminos.html">Términos de Servicio</a>
+</nav>
+</div>
+<div class="max-w-5xl mx-auto px-6 pb-8 text-center">
+<p class="text-xs text-on-surface-variant/50">Sitio de demostración — contenido, precios e imágenes utilizados como ejemplo con fines ilustrativos.</p>
+</div>
+</footer>
+
+<a class="fixed bottom-6 md:bottom-8 right-6 md:right-8 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-lg hover:scale-110 transition-transform duration-300 flex items-center justify-center" id="whatsapp-float" href="https://wa.me/525512345678?text=Hola%2C%20quisiera%20más%20información%20sobre%20sus%20servicios" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+<svg fill="currentColor" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.347-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.876 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"></path>
+</svg>
+</a>
+
+<script>
+  const volver = new URLSearchParams(location.search).get('volver');
+  if (volver) {
+    document.getElementById('link-volver').href = 'index.html#' + encodeURIComponent(volver);
+  }
+</script>
+</body>
+</html>
