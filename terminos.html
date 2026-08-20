@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>
+  if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+  window.scrollTo(0, 0);
+</script>
+<title>Términos de Servicio | Lumina Salon Boutique</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body{ font-family: 'Plus Jakarta Sans', Arial, sans-serif; }
+  h1,h2{ font-family: Georgia, 'Playfair Display', serif; }
+  html{ -webkit-tap-highlight-color: transparent; }
+  a{ touch-action: manipulation; }
+</style>
+</head>
+<body class="bg-[#fbf9f4] text-[#1b1c19]">
+<div class="max-w-3xl mx-auto px-6 py-16">
+  <a href="index.html" class="text-sm text-[#6f5957] hover:underline" id="link-volver">&larr; Volver al inicio</a>
+  <h1 class="text-3xl md:text-4xl mt-6 mb-6">Términos de Servicio</h1>
+
+  <p class="mb-4 text-sm text-[#4f4443]">Última actualización: <span id="fecha-actualizacion"></span></p>
+
+  <p class="mb-4 leading-relaxed">
+    Estos Términos de Servicio regulan el uso del sitio web y de los servicios de
+    <strong>LUMINA SALON BOUTIQUE</strong> (en adelante, "el Salón"), con domicilio en
+    <span data-config="address">Av. Presidente Masaryk 123, Polanco, Ciudad de México, CDMX 11560</span>.
+    Al agendar una cita o usar este sitio, aceptas los términos descritos a continuación.
+  </p>
+
+  <h2 class="text-xl mt-10 mb-3">Reservas y citas</h2>
+  <p class="mb-4 leading-relaxed">
+    Las citas se pueden agendar a través del sitio web o por WhatsApp. Nos reservamos el derecho de
+    confirmar cada cita antes de darla por definitiva, y de solicitar tus datos de contacto para
+    hacerlo.
+  </p>
+
+  <h2 class="text-xl mt-10 mb-3">Cancelaciones y reprogramaciones</h2>
+  <p class="mb-4 leading-relaxed">
+    Te pedimos avisar cualquier cancelación o reprogramación con al menos 24 horas de anticipación,
+    para poder ofrecer ese espacio a otra persona. Las inasistencias repetidas sin aviso previo
+    pueden implicar que te pidamos confirmar tus próximas citas con anticipación.
+  </p>
+
+  <h2 class="text-xl mt-10 mb-3">Pagos</h2>
+  <p class="mb-4 leading-relaxed">
+    Aceptamos efectivo, transferencia bancaria y las principales tarjetas de crédito y débito. Los
+    precios de nuestros servicios y promociones pueden cambiar sin previo aviso; el precio vigente
+    es el que se confirma al momento de agendar o de recibir el servicio.
+  </p>
+
+  <h2 class="text-xl mt-10 mb-3">Uso del sitio web</h2>
+  <p class="mb-4 leading-relaxed">
+    Te pedimos usar este sitio de forma responsable y no intentar dañar, sobrecargar o acceder sin
+    autorización a ninguna parte de él. El contenido del sitio (textos, fotografías, logotipo) es
+    propiedad del Salón y no puede reproducirse sin autorización previa.
+  </p>
+
+  <h2 class="text-xl mt-10 mb-3">Limitación de responsabilidad</h2>
+  <p class="mb-4 leading-relaxed">
+    Hacemos nuestro mejor esfuerzo para que la información de este sitio (horarios, precios,
+    promociones) esté siempre actualizada, pero puede haber variaciones puntuales. En caso de
+    cualquier diferencia, prevalece lo confirmado directamente con el Salón.
+  </p>
+
+  <h2 class="text-xl mt-10 mb-3">Cambios a estos términos</h2>
+  <p class="mb-4 leading-relaxed">
+    Podemos actualizar estos Términos de Servicio en cualquier momento; los cambios se reflejarán en
+    esta misma página con su fecha de actualización.
+  </p>
+
+  <h2 class="text-xl mt-10 mb-3">Contacto</h2>
+  <p class="mb-4 leading-relaxed">
+    Si tienes dudas sobre estos términos, escríbenos a
+    <span data-config="email">hola@luminasalon.mx</span>.
+  </p>
+
+  <p class="mt-10 text-sm text-[#4f4443] leading-relaxed border-t border-[#e4e2dd] pt-6">
+    Nota para el equipo de Lumina Salon: estos son unos términos de servicio genéricos de
+    referencia, no constituyen asesoría legal. Antes de publicar el sitio de forma definitiva,
+    sustituye los datos de contacto y revisa este texto con un abogado para asegurar que cubre
+    correctamente las políticas reales del salón.
+  </p>
+</div>
+<script>
+  document.getElementById('fecha-actualizacion').textContent = new Date().toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric' });
+  const volver = new URLSearchParams(location.search).get('volver');
+  if (volver) {
+    document.getElementById('link-volver').href = 'index.html#' + encodeURIComponent(volver);
+  }
+</script>
+</body>
+</html>
